@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendMail } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -51,8 +52,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "email" }, { status: 400 });
   }
 
-  // TODO: persist to Loops / Resend audience when LOOPS_API_KEY is set.
-  console.log("[waitlist]", { ip, email, ts: new Date().toISOString() });
+  const delivery = await sendMail({
+    subject: `[waitlist] ${email}`,
+    body: `New agentic-infrastructure waitlist signup\n\nEmail: ${email}\nIP: ${ip}\nAt: ${new Date().toISOString()}`,
+    replyTo: email,
+  });
 
-  return NextResponse.json({ ok: true });
+  console.log("[waitlist]", {
+    ip,
+    email,
+    delivered: delivery.delivered,
+    reason: delivery.reason,
+    ts: new Date().toISOString(),
+  });
+
+  return NextResponse.json({ ok: true, delivered: delivery.delivered });
 }

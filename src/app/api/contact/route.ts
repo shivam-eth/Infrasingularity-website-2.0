@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendMail } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -71,19 +72,47 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "message" }, { status: 400 });
   }
 
-  // TODO: deliver to Resend / Loops / Slack webhook when RESEND_API_KEY is set.
-  // Intentionally left as a structured log so the deploy isn't coupled to an
-  // outbound provider.
+  const company = (body.company ?? "").slice(0, 200);
+  const role = (body.role ?? "").slice(0, 200);
+  const interest = (body.interest ?? "").slice(0, 100);
+  const cleanMessage = message.slice(0, 5000);
+
+  const emailBody = [
+    `New contact form submission`,
+    ``,
+    `Name:     ${name}`,
+    `Email:    ${email}`,
+    `Company:  ${company || "—"}`,
+    `Role:     ${role || "—"}`,
+    `Interest: ${interest || "—"}`,
+    ``,
+    `Message:`,
+    cleanMessage,
+    ``,
+    `---`,
+    `IP: ${ip}`,
+    `At: ${new Date().toISOString()}`,
+  ].join("\n");
+
+  const delivery = await sendMail({
+    subject: `[contact] ${name}${company ? ` @ ${company}` : ""} — ${interest || "general"}`,
+    body: emailBody,
+    replyTo: email,
+  });
+
+  // Always log server-side — even when mail delivered — so we have a paper
+  // trail in Vercel function logs independent of the inbox.
   console.log("[contact]", {
     ip,
     name,
     email,
-    company: (body.company ?? "").slice(0, 200),
-    role: (body.role ?? "").slice(0, 200),
-    interest: (body.interest ?? "").slice(0, 100),
-    message: message.slice(0, 5000),
+    company,
+    role,
+    interest,
+    delivered: delivery.delivered,
+    reason: delivery.reason,
     ts: new Date().toISOString(),
   });
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, delivered: delivery.delivered });
 }
