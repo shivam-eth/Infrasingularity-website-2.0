@@ -72,6 +72,18 @@ export function Hero() {
       <GridBackground />
       <ValidatorLattice />
 
+      {/* Readability scrim — pushes the lattice back behind a soft
+          dark vignette so the headline reads cleanly. Pure CSS, no
+          layout impact. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 45% at 50% 42%, rgba(7,8,11,0.72) 0%, rgba(7,8,11,0.55) 40%, rgba(7,8,11,0) 75%)",
+        }}
+      />
+
       <Container className="relative z-10 text-center">
         <div data-hero-eyebrow className="mx-auto">
           <Eyebrow>{hero.eyebrow}</Eyebrow>
@@ -94,7 +106,7 @@ export function Hero() {
           {/* Agentic line — revealed after the user reads the core line */}
           <span
             data-hero-agentic
-            className="mt-2 block bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-agentic)] bg-clip-text text-[0.78em] font-normal text-transparent will-change-transform sm:text-[0.72em]"
+            className="mt-2 block text-[0.78em] font-normal text-[var(--color-accent)] will-change-transform sm:text-[0.72em]"
           >
             {hero.headline.agentic}
           </span>

@@ -12,9 +12,13 @@
   --color-text-secondary: #9CA3AF;
   --color-text-muted: #5B6472;
 
+  /* Unified brand palette — cyan is the singular accent.
+     agentic + trust are restrained, same-family tones used only for
+     status semantics (private beta, live).  */
   --color-accent: #6EE7FF;
-  --color-accent-agentic: #FF7A59;
-  --color-accent-trust: #22C55E;
+  --color-accent-soft: #8EECFF;
+  --color-accent-agentic: #B8D4E8;
+  --color-accent-trust: #7DE2C3;
 
   --radius-card: 16px;
   --radius-pill: 999px;

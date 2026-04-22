@@ -20,13 +20,13 @@ export function AgenticInfra() {
       id="agentic"
       className="relative overflow-hidden py-28 md:py-36"
     >
-      {/* Warm ambient glow to differentiate this section */}
+      {/* Subtle cyan ambient glow — consistent with brand accent */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(ellipse 60% 40% at 50% 30%, rgba(255,122,89,0.14), transparent 60%)",
+            "radial-gradient(ellipse 60% 40% at 50% 30%, rgba(110,231,255,0.06), transparent 60%)",
         }}
       />
 
@@ -60,7 +60,7 @@ export function AgenticInfra() {
             <div
               key={b.title}
               data-reveal
-              className="relative flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 p-6 transition-colors hover:border-[var(--color-accent-agentic)]/30"
+              className="relative flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 p-6 transition-colors hover:border-[var(--color-accent)]/30"
             >
               <div className="flex items-start justify-between">
                 <h3 className="font-display text-xl font-medium tracking-tight">
@@ -78,9 +78,9 @@ export function AgenticInfra() {
         {/* Waitlist */}
         <div
           data-reveal
-          className="mt-16 flex flex-col items-center gap-4 rounded-[var(--radius-card)] border border-[var(--color-accent-agentic)]/20 bg-[var(--color-accent-agentic)]/[0.03] p-8 text-center"
+          className="mt-16 flex flex-col items-center gap-4 rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/60 p-8 text-center"
         >
-          <Eyebrow tone="agentic">Early access</Eyebrow>
+          <Eyebrow tone="accent">Early access</Eyebrow>
           <h3 className="font-display text-2xl font-medium tracking-tight">
             Join the agentic infrastructure waitlist
           </h3>

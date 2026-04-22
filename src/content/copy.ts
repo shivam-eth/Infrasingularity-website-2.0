@@ -4,7 +4,7 @@ export const hero = {
     core: "The infrastructure protocols run their validators on.",
     agentic: "And the endpoints agents will transact through.",
   },
-  sub: "Validator operations and RPC for 50+ mainnet networks — operated to a 99.99% contractual SLA, with zero slashing incidents on record. The same infrastructure now exposes agent-native endpoints for autonomous on-chain execution.",
+  sub: "Validator operations and RPC for 50+ mainnets — 99.99% SLA, zero slashing on record. The same infrastructure now exposes agent-native endpoints for autonomous execution.",
   primaryCta: { label: "Talk to the operations team", href: "/contact" },
   secondaryCta: { label: "Read the security brief", href: "/security" },
 };
