@@ -194,6 +194,8 @@ export type PartnerBadge = {
   sub: string;
   href?: string;
   logo?: string;
+  /** "wide" for wordmarks (Canton), "square" for square marks (Circle). */
+  logoAspect?: "square" | "wide";
 };
 
 export const partnerBadges: PartnerBadge[] = [
@@ -207,6 +209,8 @@ export const partnerBadges: PartnerBadge[] = [
     label: "Canton Network NaaS Partner",
     sub: "Official node-as-a-service operator",
     href: "https://www.canton.network/",
+    logo: "/partners/canton.svg",
+    logoAspect: "wide",
   },
   {
     label: "SOC 2 Type II",

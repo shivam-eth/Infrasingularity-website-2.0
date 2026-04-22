@@ -92,16 +92,23 @@ export function TrustStrip() {
           {partnerBadges.map((b, i) => {
             const Icon = badgeIcons[i % badgeIcons.length];
             const isExternal = b.href?.startsWith("http");
+            const isWide = b.logoAspect === "wide";
             const inner = (
               <div className="group flex h-full items-start gap-3 rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 p-4 transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-elevated)]">
-                <div className="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/70">
+                <div
+                  className={`flex h-9 flex-none items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/70 ${
+                    isWide ? "w-24 px-2" : "w-9"
+                  }`}
+                >
                   {b.logo ? (
                     <Image
                       src={b.logo}
                       alt={`${b.label} logo`}
-                      width={20}
-                      height={20}
-                      className="h-5 w-5 object-contain"
+                      width={isWide ? 88 : 20}
+                      height={isWide ? 20 : 20}
+                      className={`object-contain ${
+                        isWide ? "h-5 w-auto max-w-full" : "h-5 w-5"
+                      }`}
                     />
                   ) : (
                     <Icon className="h-4 w-4 text-[var(--color-accent)]" />
