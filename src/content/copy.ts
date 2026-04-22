@@ -193,6 +193,7 @@ export type PartnerBadge = {
   label: string;
   sub: string;
   href?: string;
+  logo?: string;
 };
 
 export const partnerBadges: PartnerBadge[] = [
@@ -200,6 +201,7 @@ export const partnerBadges: PartnerBadge[] = [
     label: "Circle Alliance Partner",
     sub: "USDC settlement · cross-chain rails",
     href: "https://www.circle.com/",
+    logo: "/partners/circle.svg",
   },
   {
     label: "Canton Network NaaS Partner",

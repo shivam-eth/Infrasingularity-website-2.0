@@ -6,6 +6,7 @@ import { StatCounter } from "@/components/ui/StatCounter";
 import { LogoMarquee } from "@/components/ui/LogoMarquee";
 import { trust, partnerBadges } from "@/content/copy";
 import Link from "next/link";
+import Image from "next/image";
 import { ShieldCheck, BadgeCheck, Layers } from "lucide-react";
 
 const badgeIcons = [BadgeCheck, Layers, ShieldCheck];
@@ -93,8 +94,18 @@ export function TrustStrip() {
             const isExternal = b.href?.startsWith("http");
             const inner = (
               <div className="group flex h-full items-start gap-3 rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 p-4 transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-elevated)]">
-                <div className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/70">
-                  <Icon className="h-4 w-4 text-[var(--color-accent)]" />
+                <div className="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/70">
+                  {b.logo ? (
+                    <Image
+                      src={b.logo}
+                      alt={`${b.label} logo`}
+                      width={20}
+                      height={20}
+                      className="h-5 w-5 object-contain"
+                    />
+                  ) : (
+                    <Icon className="h-4 w-4 text-[var(--color-accent)]" />
+                  )}
                 </div>
                 <div className="min-w-0">
                   <div className="font-display text-[13px] font-medium tracking-tight text-[var(--color-text-primary)]">
