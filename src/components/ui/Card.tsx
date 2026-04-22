@@ -24,7 +24,7 @@ export function Card({
       className={cn(
         "group relative rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--color-border-strong)]",
         glow &&
-          "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:opacity-0 before:transition-opacity before:duration-500 before:[background:radial-gradient(600px_circle_at_var(--x,50%)_var(--y,50%),rgba(110,231,255,0.08),transparent_40%)] hover:before:opacity-100",
+          "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:opacity-0 before:transition-opacity before:duration-500 before:[background:radial-gradient(600px_circle_at_var(--x,50%)_var(--y,50%),rgba(143,181,198,0.08),transparent_40%)] hover:before:opacity-100",
         className
       )}
       onPointerMove={

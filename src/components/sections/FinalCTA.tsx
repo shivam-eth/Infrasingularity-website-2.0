@@ -46,7 +46,7 @@ export function FinalCTA() {
             className="pointer-events-none absolute -left-40 -top-40 h-[400px] w-[400px] rounded-full"
             style={{
               background:
-                "radial-gradient(closest-side, rgba(110,231,255,0.18), transparent 70%)",
+                "radial-gradient(closest-side, rgba(143,181,198,0.18), transparent 70%)",
             }}
           />
           <div
@@ -54,7 +54,7 @@ export function FinalCTA() {
             className="pointer-events-none absolute -bottom-40 -right-40 h-[400px] w-[400px] rounded-full"
             style={{
               background:
-                "radial-gradient(closest-side, rgba(255,122,89,0.15), transparent 70%)",
+                "radial-gradient(closest-side, rgba(158,179,191,0.15), transparent 70%)",
             }}
           />
 
@@ -64,7 +64,7 @@ export function FinalCTA() {
             className="pointer-events-none absolute inset-x-0 top-0 h-px"
             style={{
               background:
-                "linear-gradient(90deg, transparent, rgba(110,231,255,0.5), transparent)",
+                "linear-gradient(90deg, transparent, rgba(143,181,198,0.5), transparent)",
             }}
           />
 

@@ -31,8 +31,8 @@ export function PageHeader({
         style={{
           background:
             tone === "agentic"
-              ? "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,122,89,0.14), transparent 60%)"
-              : "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(110,231,255,0.12), transparent 60%)",
+              ? "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(158,179,191,0.14), transparent 60%)"
+              : "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(143,181,198,0.12), transparent 60%)",
         }}
       />
 

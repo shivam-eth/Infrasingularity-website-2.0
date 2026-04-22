@@ -12,13 +12,13 @@
   --color-text-secondary: #9CA3AF;
   --color-text-muted: #5B6472;
 
-  /* Unified brand palette — cyan is the singular accent.
-     agentic + trust are restrained, same-family tones used only for
-     status semantics (private beta, live).  */
-  --color-accent: #6EE7FF;
-  --color-accent-soft: #8EECFF;
-  --color-accent-agentic: #B8D4E8;
-  --color-accent-trust: #7DE2C3;
+  /* Unified brand palette — institutional muted teal is the single
+     accent. agentic + trust are restrained neighbours used only for
+     status semantics (private beta, live). No vibrant colors. */
+  --color-accent: #8FB5C6;         /* rgb(143,181,198) — muted steel-teal */
+  --color-accent-soft: #A6C6D4;
+  --color-accent-agentic: #9EB3BF;
+  --color-accent-trust: #8FC2B1;
 
   --radius-card: 16px;
   --radius-pill: 999px;
@@ -41,13 +41,13 @@
   body {
     min-height: 100vh;
     background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(110, 231, 255, 0.08), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(143, 181, 198, 0.06), transparent 60%),
       var(--color-canvas);
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(110, 231, 255, 0.25);
+    background: rgba(143, 181, 198, 0.28);
     color: var(--color-text-primary);
   }
 }

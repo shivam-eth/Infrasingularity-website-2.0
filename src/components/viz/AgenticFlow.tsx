@@ -304,7 +304,7 @@ export function AgenticFlow() {
                     <div
                       className={`flex flex-col items-center justify-center rounded-lg border px-2 py-2.5 text-center transition-all duration-500 ${
                         activeActor === i
-                          ? "border-[var(--color-accent-agentic)]/60 bg-[var(--color-accent-agentic)]/[0.08] shadow-[0_0_30px_-10px_rgba(255,122,89,0.55)]"
+                          ? "border-[var(--color-accent-agentic)]/60 bg-[var(--color-accent-agentic)]/[0.08] shadow-[0_0_30px_-10px_rgba(158,179,191,0.55)]"
                           : a.highlight
                           ? "border-[var(--color-accent)]/30 bg-[var(--color-accent)]/[0.04]"
                           : "border-[var(--color-border-subtle)] bg-[var(--color-card)]/60"

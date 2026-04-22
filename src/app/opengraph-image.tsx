@@ -18,8 +18,8 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           backgroundColor: "#07080B",
           backgroundImage: [
-            "radial-gradient(circle at 18% 22%, rgba(110,231,255,0.22), transparent 55%)",
-            "radial-gradient(circle at 82% 78%, rgba(255,122,89,0.22), transparent 55%)",
+            "radial-gradient(circle at 18% 22%, rgba(143,181,198,0.22), transparent 55%)",
+            "radial-gradient(circle at 82% 78%, rgba(158,179,191,0.22), transparent 55%)",
             "linear-gradient(180deg, #07080B 0%, #0B0D12 100%)",
           ].join(", "),
           padding: "80px",
@@ -56,7 +56,7 @@ export default async function OpengraphImage() {
               width: 36,
               height: 36,
               borderRadius: "9999px",
-              background: "rgba(110,231,255,0.22)",
+              background: "rgba(143,181,198,0.22)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -67,7 +67,7 @@ export default async function OpengraphImage() {
                 width: 22,
                 height: 22,
                 borderRadius: "9999px",
-                background: "rgba(110,231,255,0.85)",
+                background: "rgba(143,181,198,0.85)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -125,7 +125,7 @@ export default async function OpengraphImage() {
           <span style={{ color: "#F5F7FA" }}>The&nbsp;operations&nbsp;layer&nbsp;</span>
           <span
             style={{
-              background: "linear-gradient(90deg, #6EE7FF 0%, #FF7A59 100%)",
+              background: "linear-gradient(90deg, #8FB5C6 0%, #9EB3BF 100%)",
               backgroundClip: "text",
               color: "transparent",
             }}
@@ -174,9 +174,9 @@ export default async function OpengraphImage() {
                 alignItems: "center",
                 gap: 8,
                 padding: "8px 14px",
-                border: "1px solid rgba(110,231,255,0.35)",
+                border: "1px solid rgba(143,181,198,0.35)",
                 borderRadius: 999,
-                color: "#6EE7FF",
+                color: "#8FB5C6",
                 fontSize: 16,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
@@ -188,7 +188,7 @@ export default async function OpengraphImage() {
                   width: 8,
                   height: 8,
                   borderRadius: 999,
-                  background: "#6EE7FF",
+                  background: "#8FB5C6",
                   display: "flex",
                 }}
               />
@@ -200,9 +200,9 @@ export default async function OpengraphImage() {
                 alignItems: "center",
                 gap: 8,
                 padding: "8px 14px",
-                border: "1px solid rgba(255,122,89,0.35)",
+                border: "1px solid rgba(158,179,191,0.35)",
                 borderRadius: 999,
-                color: "#FF7A59",
+                color: "#9EB3BF",
                 fontSize: 16,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
@@ -214,7 +214,7 @@ export default async function OpengraphImage() {
                   width: 8,
                   height: 8,
                   borderRadius: 999,
-                  background: "#FF7A59",
+                  background: "#9EB3BF",
                   display: "flex",
                 }}
               />

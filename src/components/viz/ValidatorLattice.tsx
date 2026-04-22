@@ -144,7 +144,7 @@ export function ValidatorLattice() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 55% 50% at 50% 40%, rgba(110,231,255,0.10), transparent 60%), radial-gradient(ellipse 35% 40% at 50% 80%, rgba(255,122,89,0.06), transparent 60%)",
+            "radial-gradient(ellipse 55% 50% at 50% 40%, rgba(143,181,198,0.10), transparent 60%), radial-gradient(ellipse 35% 40% at 50% 80%, rgba(158,179,191,0.06), transparent 60%)",
         }}
       />
       <svg
@@ -156,7 +156,7 @@ export function ValidatorLattice() {
         <defs>
           <radialGradient id="node-core" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#E8FBFF" stopOpacity="1" />
-            <stop offset="100%" stopColor="#6EE7FF" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#8FB5C6" stopOpacity="0.8" />
           </radialGradient>
         </defs>
 
@@ -170,7 +170,7 @@ export function ValidatorLattice() {
               y1={l.y1}
               x2={l.x2}
               y2={l.y2}
-              stroke="rgba(110,231,255,0.22)"
+              stroke="rgba(143,181,198,0.22)"
               strokeWidth={0.6}
             />
           ))}

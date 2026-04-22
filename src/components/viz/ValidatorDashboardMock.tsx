@@ -119,8 +119,8 @@ export function ValidatorDashboardMock() {
               height: `${h}%`,
               background:
                 i > 16
-                  ? "linear-gradient(180deg, rgba(110,231,255,0.9), rgba(110,231,255,0.4))"
-                  : "linear-gradient(180deg, rgba(110,231,255,0.35), rgba(110,231,255,0.15))",
+                  ? "linear-gradient(180deg, rgba(143,181,198,0.9), rgba(143,181,198,0.4))"
+                  : "linear-gradient(180deg, rgba(143,181,198,0.35), rgba(143,181,198,0.15))",
             }}
           />
         ))}

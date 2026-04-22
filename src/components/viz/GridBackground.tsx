@@ -43,7 +43,7 @@ export function GridBackground() {
         className="absolute left-1/2 top-[35%] -z-10 h-[700px] w-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full will-change-transform"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(110,231,255,0.22), rgba(110,231,255,0.08) 40%, transparent 70%)",
+            "radial-gradient(closest-side, rgba(143,181,198,0.22), rgba(143,181,198,0.08) 40%, transparent 70%)",
           filter: "blur(20px)",
         }}
       />

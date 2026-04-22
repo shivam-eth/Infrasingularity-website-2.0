@@ -26,7 +26,7 @@ export function AgenticInfra() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(ellipse 60% 40% at 50% 30%, rgba(110,231,255,0.06), transparent 60%)",
+            "radial-gradient(ellipse 60% 40% at 50% 30%, rgba(143,181,198,0.06), transparent 60%)",
         }}
       />
 

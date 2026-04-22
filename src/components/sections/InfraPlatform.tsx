@@ -138,7 +138,7 @@ export function InfraPlatform() {
         className="pointer-events-none absolute inset-0 -z-10 opacity-60"
         style={{
           background:
-            "radial-gradient(ellipse 50% 60% at 85% 40%, rgba(110,231,255,0.08), transparent 60%), radial-gradient(ellipse 40% 50% at 15% 80%, rgba(255,122,89,0.06), transparent 60%)",
+            "radial-gradient(ellipse 50% 60% at 85% 40%, rgba(143,181,198,0.08), transparent 60%), radial-gradient(ellipse 40% 50% at 15% 80%, rgba(158,179,191,0.06), transparent 60%)",
         }}
       />
     </section>

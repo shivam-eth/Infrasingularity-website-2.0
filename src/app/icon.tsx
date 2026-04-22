@@ -25,7 +25,7 @@ export default function Icon() {
             width: 28,
             height: 28,
             borderRadius: "50%",
-            background: "rgba(110,231,255,0.25)",
+            background: "rgba(143,181,198,0.25)",
             display: "flex",
           }}
         />
@@ -36,7 +36,7 @@ export default function Icon() {
             width: 20,
             height: 20,
             borderRadius: "50%",
-            background: "rgba(110,231,255,0.85)",
+            background: "rgba(143,181,198,0.85)",
             display: "flex",
           }}
         />
