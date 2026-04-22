@@ -59,7 +59,7 @@ export function WaitlistForm() {
             if (state === "error") setState("idle");
           }}
           placeholder="your@work.email"
-          className={`h-11 w-full rounded-full border bg-[var(--color-card)] px-5 text-sm text-[var(--color-text-primary)] outline-none transition-colors placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-agentic)]/50 ${
+          className={`h-11 w-full rounded-full border bg-[var(--color-card)] px-5 text-sm text-[var(--color-text-primary)] outline-none transition-colors placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)]/50 ${
             state === "error"
               ? "border-red-500/60"
               : "border-[var(--color-border-strong)]"
@@ -69,7 +69,7 @@ export function WaitlistForm() {
       <button
         type="submit"
         disabled={state === "loading"}
-        className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--color-accent-agentic)] px-5 text-sm font-medium tracking-tight text-[#1a0a06] transition-colors hover:bg-[#FF8E74] disabled:opacity-60"
+        className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] px-5 text-sm font-medium tracking-tight text-[#0B1114] transition-colors hover:bg-[var(--color-accent-soft)] disabled:opacity-60"
       >
         {state === "loading" ? "Adding…" : "Join waitlist"}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />

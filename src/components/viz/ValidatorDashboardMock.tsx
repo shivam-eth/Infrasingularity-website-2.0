@@ -100,7 +100,7 @@ export function ValidatorDashboardMock() {
         <div className="flex items-center gap-2">
           <span
             data-pulse
-            className="h-2 w-2 rounded-full bg-[var(--color-accent-trust)] shadow-[0_0_12px_rgba(34,197,94,0.8)]"
+            className="h-2 w-2 rounded-full bg-[var(--color-accent-trust)] shadow-[0_0_12px_rgba(143,194,177,0.6)]"
           />
           <span className="text-xs text-[var(--color-text-secondary)]">Live</span>
         </div>
