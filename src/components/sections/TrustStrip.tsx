@@ -4,7 +4,11 @@ import { useRef } from "react";
 import { Container } from "@/components/layout/Container";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { LogoMarquee } from "@/components/ui/LogoMarquee";
-import { trust } from "@/content/copy";
+import { trust, partnerBadges } from "@/content/copy";
+import Link from "next/link";
+import { ShieldCheck, BadgeCheck, Layers } from "lucide-react";
+
+const badgeIcons = [BadgeCheck, Layers, ShieldCheck];
 import { supportedNetworks } from "@/content/networks";
 import { useScrollReveal } from "@/components/motion/useScrollReveal";
 
@@ -78,6 +82,48 @@ export function TrustStrip() {
             {trust.footnote}
           </p>
         )}
+
+        {/* Partner & compliance badges — institutional trust signals */}
+        <div
+          data-reveal
+          className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3"
+        >
+          {partnerBadges.map((b, i) => {
+            const Icon = badgeIcons[i % badgeIcons.length];
+            const isExternal = b.href?.startsWith("http");
+            const inner = (
+              <div className="group flex h-full items-start gap-3 rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 p-4 transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-elevated)]">
+                <div className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/70">
+                  <Icon className="h-4 w-4 text-[var(--color-accent)]" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-display text-[13px] font-medium tracking-tight text-[var(--color-text-primary)]">
+                    {b.label}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-[var(--color-text-muted)]">
+                    {b.sub}
+                  </div>
+                </div>
+              </div>
+            );
+            if (!b.href) return <div key={b.label}>{inner}</div>;
+            return isExternal ? (
+              <a
+                key={b.label}
+                href={b.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${b.label} — opens in a new tab`}
+              >
+                {inner}
+              </a>
+            ) : (
+              <Link key={b.label} href={b.href}>
+                {inner}
+              </Link>
+            );
+          })}
+        </div>
 
         {/* Customer logos — supporting proof, lower visual weight */}
         <div data-reveal className="mt-12 flex flex-col items-center gap-4">

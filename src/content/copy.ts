@@ -27,8 +27,8 @@ export const protocolOps = {
       body: "We vote the way your community asks us to. On upgrades and incidents, you get protocol engineers on call — not a ticket queue.",
     },
     {
-      title: "Reporting your community can audit",
-      body: "Uptime, rewards, attestation rates, missed blocks — exposed on a public dashboard, not a quarterly PDF.",
+      title: "Audit-ready reporting",
+      body: "Uptime, rewards, attestation rates, missed blocks — exposed on a public dashboard, not a quarterly PDF. SOC 2 Type II under NDA.",
     },
     {
       title: "Keys that never leave the box",
@@ -142,8 +142,8 @@ export const builtFor = {
         "You need transparent operators, auditable reporting, and a partner aligned with your governance — not their own book.",
       outcomes: [
         "Slashing-insured validator ops",
-        "Community-readable performance reports",
-        "Named account team, direct line",
+        "Audit-ready performance reports",
+        "Dedicated support channel, named engineer",
       ],
       cta: { label: "Talk to us", href: "/contact" },
     },
@@ -188,6 +188,30 @@ export const trust: { eyebrow: string; metrics: TrustMetric[]; footnote?: string
   footnote:
     "Aggregated across all mainnet clusters operated by InfraSingularity. Raw metrics published at status.infrasingularity.com. Independently audited Q4 2025.",
 };
+
+export type PartnerBadge = {
+  label: string;
+  sub: string;
+  href?: string;
+};
+
+export const partnerBadges: PartnerBadge[] = [
+  {
+    label: "Circle Alliance Partner",
+    sub: "USDC settlement · cross-chain rails",
+    href: "https://www.circle.com/",
+  },
+  {
+    label: "Canton Network NaaS Partner",
+    sub: "Official node-as-a-service operator",
+    href: "https://www.canton.network/",
+  },
+  {
+    label: "SOC 2 Type II",
+    sub: "Current report available under NDA",
+    href: "/security",
+  },
+];
 
 export const security = {
   eyebrow: "§ 04 — Security & Posture",
