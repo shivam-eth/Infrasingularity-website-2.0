@@ -1,0 +1,20 @@
+node_modules
+.next
+.env*
+!.env.example
+.DS_Store
+*.log
+.vercel
+next-env.d.ts
+
+# Local dev artifacts
+lighthouse*.json
+lh-*.json
+skills-lock.json
+
+# Agent / IDE tooling
+.agents
+.claude
+.cursor
+.idea
+.vscode

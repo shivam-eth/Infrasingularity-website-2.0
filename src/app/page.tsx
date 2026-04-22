@@ -1,0 +1,31 @@
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { StickyContact } from "@/components/layout/StickyContact";
+import { Hero } from "@/components/sections/Hero";
+import { TrustStrip } from "@/components/sections/TrustStrip";
+import { InstitutionalStaking } from "@/components/sections/InstitutionalStaking";
+import { AgenticInfra } from "@/components/sections/AgenticInfra";
+import { InfraPlatform } from "@/components/sections/InfraPlatform";
+import { Security } from "@/components/sections/Security";
+import { Proof } from "@/components/sections/Proof";
+import { FinalCTA } from "@/components/sections/FinalCTA";
+
+export default function HomePage() {
+  return (
+    <>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <TrustStrip />
+        <InstitutionalStaking />
+        <AgenticInfra />
+        <InfraPlatform />
+        <Security />
+        <Proof />
+        <FinalCTA />
+      </main>
+      <Footer />
+      <StickyContact />
+    </>
+  );
+}
