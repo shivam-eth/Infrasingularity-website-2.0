@@ -10,8 +10,8 @@ const links = [
   { label: "Validators", href: "/validators" },
   { label: "Infrastructure", href: "/infrastructure" },
   { label: "Agentic", href: "/agentic" },
+  { label: "Status", href: "/status" },
   { label: "Security", href: "/security" },
-  { label: "Networks", href: "/networks" },
 ];
 
 export function Navbar() {

@@ -28,6 +28,10 @@ const CHAPTER_LABELS: Record<string, string> = {
   security: "Security",
   faq: "FAQ",
   contact: "Contact",
+  "status-summary": "Live",
+  "uptime-rings": "Uptime",
+  "blocks-timeline": "Blocks",
+  "latency-map": "Latency",
 };
 
 export function ScrollChrome() {

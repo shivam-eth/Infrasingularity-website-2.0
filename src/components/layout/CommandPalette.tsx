@@ -12,6 +12,7 @@ import {
   Mail,
   FileText,
   Rocket,
+  Radio,
 } from "lucide-react";
 
 /**
@@ -44,6 +45,7 @@ const ACTIONS: Action[] = [
   { id: "validators",    label: "Validator Operations",         kind: "navigate", href: "/validators",          icon: Shield,     keywords: "staking slashing hsm" },
   { id: "infrastructure",label: "Infrastructure",               kind: "navigate", href: "/infrastructure",      icon: Cpu,        keywords: "rpc nodes clusters" },
   { id: "agentic",       label: "Agentic Infrastructure",       kind: "navigate", href: "/agentic",             icon: Rocket,     keywords: "agents intent round trip" },
+  { id: "status",        label: "Live Status",                  hint: "Live",    kind: "navigate", href: "/status",              icon: Radio,      keywords: "uptime latency blocks ops desk" },
   { id: "security",      label: "Security Brief",               kind: "navigate", href: "/security",            icon: Shield,     keywords: "soc2 hsm audit compliance" },
   { id: "networks",      label: "Networks",                     kind: "navigate", href: "/networks",            icon: Network,    keywords: "ethereum base solana canton" },
 
