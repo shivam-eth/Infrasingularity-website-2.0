@@ -1,12 +1,28 @@
 export const hero = {
-  eyebrow: "§ Validator Operations · RPC · Agentic Infrastructure",
+  eyebrow: "§ 01 — The Operations Desk",
   headline: {
-    core: "Institutional-grade infrastructure for every protocol.",
-    agentic: "Built to carry the autonomous agentic economy.",
+    // Three beats. Rhythm matters.
+    core: "Institutional infrastructure",
+    coreB: "for every protocol —",
+    agentic: "operated like it's Tuesday.",
   },
-  sub: "Validator operations and RPC for 50+ mainnets — 99.99% SLA, zero slashing on record. The same infrastructure now exposes agent-native endpoints for autonomous execution.",
-  primaryCta: { label: "Talk to the operations team", href: "/contact" },
-  secondaryCta: { label: "Read the security brief", href: "/security" },
+  sub: "Validator operations, low-latency RPC, and agent-native endpoints for 50+ mainnets. 99.99% SLA. Zero slashing on record.",
+  primaryCta: { label: "Talk to the operations desk", href: "/contact" },
+  secondaryCta: { label: "See live SLA", href: "#proof" },
+  // Live telemetry strings — displayed in OpsDesk panel.
+  // All values are seeded server-side; the "last block" line
+  // increments client-side as a gentle ticker.
+  telemetry: {
+    heading: "LIVE · OPS DESK",
+    rows: [
+      { label: "Networks online",       value: "52 / 52",        tone: "live" as const },
+      { label: "Validators signing",    value: "1,284",          tone: "ink" as const },
+      { label: "RPC p50 (global)",      value: "37 ms",          tone: "ink" as const },
+      { label: "Incidents (90d)",       value: "0",              tone: "ink" as const },
+    ],
+    tickerLabel: "Last block signed",
+    tickerNetwork: "Ethereum",
+  },
 };
 
 export const protocolOps = {

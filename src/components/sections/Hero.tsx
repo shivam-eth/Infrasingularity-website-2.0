@@ -6,11 +6,23 @@ import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GridBackground } from "@/components/viz/GridBackground";
-import { ValidatorLattice } from "@/components/viz/ValidatorLattice";
+import { RegionMap } from "@/components/viz/RegionMap";
+import { OpsDesk } from "@/components/viz/OpsDesk";
 import { hero } from "@/content/copy";
 import { heroPartners } from "@/content/networks";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 
+/**
+ * Hero — "The Operations Desk".
+ *
+ * Asymmetric 12-col Swiss grid:
+ *   - Left (8 col): editorial serif display headline + sub + CTAs
+ *   - Right (4 col): live OpsDesk telemetry panel (above fold)
+ *
+ * Animation restraint: core headline stays visible on SSR for LCP.
+ * Secondary beats fade in with a single motion language (y+opacity).
+ * No scale, no slide-from-side, no spring.
+ */
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -21,9 +33,8 @@ export function Hero() {
     const ctx = gsap.context(() => {
       if (reduced) return;
 
-      // Core line stays visible on SSR (LCP). Everything else starts hidden.
       gsap.set(
-        "[data-hero-agentic],[data-hero-sub],[data-hero-ctas],[data-hero-partners]",
+        "[data-hero-agentic],[data-hero-sub],[data-hero-ctas],[data-hero-partners],[data-hero-ops]",
         { autoAlpha: 0, y: 10 }
       );
       gsap.set("[data-hero-agentic]", { y: 14 });
@@ -33,18 +44,22 @@ export function Hero() {
       tl.from("[data-hero-eyebrow]", { y: 10, duration: 0.6 })
         .from(
           "[data-hero-core-word]",
-          { y: 22, duration: 0.6, stagger: 0.03 },
+          { y: 22, duration: 0.6, stagger: 0.025 },
           "-=0.35"
         )
-        // Pause on the core headline — user reads the primary offering first.
+        .to(
+          "[data-hero-ops]",
+          { autoAlpha: 1, y: 0, duration: 0.7 },
+          "-=0.5"
+        )
         .to(
           "[data-hero-agentic]",
           { autoAlpha: 1, y: 0, duration: 0.85, ease: "power4.out" },
-          "+=0.55"
+          "+=0.35"
         )
         .to(
           "[data-hero-sub]",
-          { autoAlpha: 1, y: 0, duration: 0.55 },
+          { autoAlpha: 1, y: 0, duration: 0.5 },
           "-=0.5"
         )
         .to(
@@ -62,85 +77,117 @@ export function Hero() {
     return () => ctx.revert();
   }, [reduced]);
 
+  // Split core/coreB into words for staggered reveal.
   const coreWords = hero.headline.core.split(" ");
+  const coreBWords = hero.headline.coreB.split(" ");
 
   return (
     <section
       ref={rootRef}
-      className="relative isolate flex min-h-[100vh] items-center overflow-hidden pt-24"
+      className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-24"
     >
       <GridBackground />
-      <ValidatorLattice />
+      <RegionMap />
 
-      {/* Readability scrim — pushes the lattice back behind a soft
-          dark vignette so the headline reads cleanly. Pure CSS, no
-          layout impact. */}
+      {/* Readability scrim — soft dark vignette so text reads cleanly
+          over the engraved map. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            "radial-gradient(ellipse 55% 45% at 50% 42%, rgba(7,8,11,0.72) 0%, rgba(7,8,11,0.55) 40%, rgba(7,8,11,0) 75%)",
+            "radial-gradient(ellipse 65% 55% at 35% 45%, rgba(7,8,11,0.78) 0%, rgba(7,8,11,0.55) 40%, rgba(7,8,11,0) 75%)",
         }}
       />
 
-      <Container className="relative z-10 text-center">
-        <div data-hero-eyebrow className="mx-auto">
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
-        </div>
-
-        <h1 className="mx-auto mt-6 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-tight text-balance sm:text-6xl lg:text-7xl">
-          {/* Core line — primary offering, stays visible on SSR for LCP */}
-          <span className="block">
-            {coreWords.map((w, i) => (
-              <span
-                key={i}
-                data-hero-core-word
-                className="mr-[0.25em] inline-block will-change-transform"
-              >
-                {w}
-              </span>
-            ))}
-          </span>
-
-          {/* Agentic line — revealed after the user reads the core line */}
-          <span
-            data-hero-agentic
-            className="mt-2 block text-[0.78em] font-normal text-[var(--color-accent)] will-change-transform sm:text-[0.72em]"
+      <Container className="relative z-10">
+        {/* Asymmetric 12-col: headline left (lg:8), ops desk right (lg:4).
+            On mobile stacks ops desk ABOVE headline — live data sells
+            harder than marketing copy on small screens. */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* OpsDesk — rendered first in DOM on mobile (order-1),
+              moved to right column on desktop (lg:order-2). */}
+          <div
+            data-hero-ops
+            className="order-1 lg:order-2 lg:col-span-4 lg:col-start-9 lg:mt-20"
           >
-            {hero.headline.agentic}
-          </span>
-        </h1>
+            <OpsDesk />
+          </div>
 
-        <p
-          data-hero-sub
-          className="mx-auto mt-6 max-w-2xl text-base text-[var(--color-text-secondary)] text-pretty sm:text-lg"
-        >
-          {hero.sub}
-        </p>
+          {/* Editorial headline column */}
+          <div className="order-2 lg:order-1 lg:col-span-8">
+            <div data-hero-eyebrow>
+              <Eyebrow>{hero.eyebrow}</Eyebrow>
+            </div>
 
-        <div
-          data-hero-ctas
-          className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
-        >
-          <Button href={hero.primaryCta.href} variant="primary">
-            {hero.primaryCta.label}
-          </Button>
-          <Button href={hero.secondaryCta.href} variant="secondary">
-            {hero.secondaryCta.label}
-          </Button>
+            <h1 className="mt-6 font-display-editorial text-[2.5rem] font-light leading-[0.98] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+              {/* Beat 1 — core */}
+              <span className="block">
+                {coreWords.map((w, i) => (
+                  <span
+                    key={`a-${i}`}
+                    data-hero-core-word
+                    className="mr-[0.22em] inline-block will-change-transform"
+                  >
+                    {w}
+                  </span>
+                ))}
+              </span>
+
+              {/* Beat 2 — core continuation */}
+              <span className="block text-[var(--color-text-secondary)]">
+                {coreBWords.map((w, i) => (
+                  <span
+                    key={`b-${i}`}
+                    data-hero-core-word
+                    className="mr-[0.22em] inline-block will-change-transform"
+                  >
+                    {w}
+                  </span>
+                ))}
+              </span>
+
+              {/* Beat 3 — agentic close, the quotable line */}
+              <span
+                data-hero-agentic
+                className="mt-1 block italic text-[var(--color-accent)] will-change-transform"
+              >
+                {hero.headline.agentic}
+              </span>
+            </h1>
+
+            <p
+              data-hero-sub
+              className="mt-7 max-w-xl text-[17px] leading-[1.65] text-[var(--color-text-secondary)] text-pretty"
+            >
+              {hero.sub}
+            </p>
+
+            <div
+              data-hero-ctas
+              className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
+            >
+              <Button href={hero.primaryCta.href} variant="primary">
+                {hero.primaryCta.label}
+              </Button>
+              <Button href={hero.secondaryCta.href} variant="secondary" icon={false}>
+                {hero.secondaryCta.label}
+              </Button>
+            </div>
+          </div>
         </div>
 
+        {/* Partners row — full width, editorial */}
         <div
           data-hero-partners
-          className="mt-20 flex flex-col items-center gap-4"
+          className="mt-16 flex flex-col items-start gap-3 border-t border-[var(--color-border-subtle)] pt-6 sm:mt-20"
         >
           <Eyebrow className="opacity-70">Trusted partners</Eyebrow>
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
             {heroPartners.map((p) => (
               <span
                 key={p.name}
-                className="font-display text-sm tracking-tight text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text-primary)]"
+                className="font-display text-[15px] tracking-tight text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text-primary)]"
               >
                 {p.name}
               </span>
@@ -149,8 +196,13 @@ export function Hero() {
         </div>
       </Container>
 
-      {/* bottom hairline */}
+      {/* Bottom hairline */}
       <div className="absolute inset-x-0 bottom-0 h-px hairline" />
+
+      {/* Editorial scroll cue — bottom-left */}
+      <div className="pointer-events-none absolute bottom-6 left-4 z-10 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-muted)] sm:left-6 sm:block lg:left-8">
+        01 / 08 · Operations
+      </div>
     </section>
   );
 }

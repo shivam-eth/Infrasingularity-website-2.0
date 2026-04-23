@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
-const display = Space_Grotesk({
+// Fraunces variable serif — editorial display typeface.
+// Axes: opsz (optical size), SOFT (softness), WONK (quirk).
+// We keep SOFT moderate and WONK off for institutional restraint.
+const display = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
+  axes: ["SOFT", "opsz"],
 });
 
 const body = Inter({
