@@ -31,24 +31,29 @@ export const protocolOps = {
   sub: "L1s, L2s, and AVSs contract us to run their validators so their networks decentralize without regressing on uptime, signer security, or attestation performance. Genesis-set eligible across every major protocol family.",
   capabilities: [
     {
+      headline: "We ship before mainnet does.",
       title: "Genesis-set ready",
-      body: "We stand up validator clusters before mainnet and carry the same keys and operational posture through launch — no migration window.",
+      body: "Validator clusters stood up before mainnet launch, carrying the same keys and operational posture through day one. No migration window. No reset of history.",
     },
     {
+      headline: "Zero slashing. Not a goal. A record.",
       title: "Zero slashing, by design",
-      body: "HSM-backed keys, double-sign guards, remote-signer isolation. Zero slashing incidents across every mainnet we've run.",
+      body: "HSM-backed keys, double-sign guards, remote-signer isolation. Zero slashing incidents across every mainnet we've ever operated — read that again.",
     },
     {
-      title: "Aligned with your governance",
-      body: "We vote the way your community asks us to. On upgrades and incidents, you get protocol engineers on call — not a ticket queue.",
+      headline: "We vote the way your community asks us to.",
+      title: "Aligned with governance",
+      body: "On upgrades and incidents, you get protocol engineers on call — not a ticket queue. Voting policy published in advance; deviations require written approval.",
     },
     {
+      headline: "A public dashboard. Not a quarterly PDF.",
       title: "Audit-ready reporting",
-      body: "Uptime, rewards, attestation rates, missed blocks — exposed on a public dashboard, not a quarterly PDF. SOC 2 Type II under NDA.",
+      body: "Uptime, rewards, attestation rates, missed blocks — exposed live. SOC 2 Type II audited; full report available under NDA.",
     },
     {
-      title: "Keys that never leave the box",
-      body: "SOC2-aligned ops, third-party audited infra, signing keys isolated in HSMs across multi-region clusters.",
+      headline: "Keys stay in the HSM. Always.",
+      title: "Signer custody",
+      body: "SOC 2-aligned operations. Third-party audited infrastructure. Signing keys isolated in hardware across multi-region clusters, with remote signers in front of every validator.",
     },
   ],
   ctas: [
@@ -111,8 +116,25 @@ export const infraPlatform = {
 
 export const agentic = {
   eyebrow: "Private beta · limited partners",
-  title: "The Web3 layer autonomous agents will transact on.",
-  sub: "Agents don't hold private keys. They don't watch dashboards. They need one endpoint that accepts intent, prices it, signs it under scoped authority, and settles it on-chain — in a single round trip.",
+  title: "The round trip, done in one call.",
+  sub: "Atlas, an autonomous agent, wants to swap 50,000 USDC to wETH on Base. On a legacy stack that's nine sequential calls. On ours it's one — intent in, receipt out, 214 ms.",
+  // "vs. the legacy stack" comparison data — used by the LegacyStackCompare viz.
+  legacyCalls: [
+    "eth_gasPrice",
+    "eth_estimateGas",
+    "eth_getBalance",
+    "eth_getTransactionCount",
+    "wallet.signTransaction",
+    "eth_sendRawTransaction",
+    "eth_getTransactionReceipt (poll)",
+    "eth_getTransactionReceipt (poll)",
+    "eth_getTransactionReceipt (poll)",
+  ],
+  ours: {
+    label: "POST /v1/intents",
+    body: "Intent in. Signed receipt out.",
+    latencyMs: 214,
+  },
   blocks: [
     {
       title: "Agentic RPC",

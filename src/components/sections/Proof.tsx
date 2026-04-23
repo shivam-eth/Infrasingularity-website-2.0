@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { Check, Minus } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { SectionMarker } from "@/components/ui/SectionMarker";
 import { proof } from "@/content/copy";
@@ -79,14 +78,15 @@ export function Proof() {
                       return (
                         <div key={c} className="flex items-center justify-center">
                           {on ? (
-                            <Check
-                              aria-label={`${COL_LABELS[c]} operated`}
-                              className="h-4 w-4 text-[var(--color-accent-trust)]"
+                            <span
+                              className="live-dot"
+                              role="img"
+                              aria-label={`${COL_LABELS[c]} operated · live`}
                             />
                           ) : (
-                            <Minus
+                            <span
                               aria-label="Not operated"
-                              className="h-3.5 w-3.5 text-[var(--color-text-muted)]/50"
+                              className="block h-[2px] w-2.5 rounded-full bg-[var(--color-text-muted)]/40"
                             />
                           )}
                         </div>
