@@ -89,7 +89,7 @@ export function Hero() {
           <Eyebrow>{hero.eyebrow}</Eyebrow>
         </div>
 
-        <h1 className="mx-auto mt-6 max-w-4xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
+        <h1 className="mx-auto mt-6 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-tight text-balance sm:text-6xl lg:text-7xl">
           {/* Core line — primary offering, stays visible on SSR for LCP */}
           <span className="block">
             {coreWords.map((w, i) => (

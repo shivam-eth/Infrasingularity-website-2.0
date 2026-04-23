@@ -40,61 +40,68 @@ export function Proof() {
           </p>
         </div>
 
-        {/* Network × product grid — dense, terminal-style */}
+        {/* Network × product grid — dense, terminal-style.
+            Horizontal scroll on narrow viewports so all 4 product
+            columns stay legible without shrinking. */}
         <div
           data-reveal
           className="mt-12 overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 backdrop-blur-sm"
         >
-          {/* Header row */}
-          <div className="grid grid-cols-[1.6fr_0.7fr_repeat(4,0.7fr)] border-b border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/60 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-            <div>Network</div>
-            <div>Category</div>
-            {COLS.map((c) => (
-              <div key={c} className="text-center">
-                {COL_LABELS[c]}
+          <div className="overflow-x-auto">
+            <div className="min-w-[620px]">
+              {/* Header row */}
+              <div className="grid grid-cols-[1.6fr_0.7fr_repeat(4,0.7fr)] border-b border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/60 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+                <div>Network</div>
+                <div>Category</div>
+                {COLS.map((c) => (
+                  <div key={c} className="text-center">
+                    {COL_LABELS[c]}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          {/* Rows */}
-          <div className="divide-y divide-[var(--color-border-subtle)]">
-            {proof.rows.map((row) => (
-              <div
-                key={row.network}
-                data-reveal
-                className="grid grid-cols-[1.6fr_0.7fr_repeat(4,0.7fr)] items-center px-5 py-3 text-sm transition-colors hover:bg-[var(--color-elevated)]/40"
-              >
-                <div className="font-display tracking-tight text-[var(--color-text-primary)]">
-                  {row.network}
-                </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-                  {row.category}
-                </div>
-                {COLS.map((c) => {
-                  const on = row[c];
-                  return (
-                    <div key={c} className="flex items-center justify-center">
-                      {on ? (
-                        <Check
-                          aria-label={`${COL_LABELS[c]} operated`}
-                          className="h-4 w-4 text-[var(--color-accent-trust)]"
-                        />
-                      ) : (
-                        <Minus
-                          aria-label="Not operated"
-                          className="h-3.5 w-3.5 text-[var(--color-text-muted)]/50"
-                        />
-                      )}
+              {/* Rows */}
+              <div className="divide-y divide-[var(--color-border-subtle)]">
+                {proof.rows.map((row) => (
+                  <div
+                    key={row.network}
+                    data-reveal
+                    className="grid grid-cols-[1.6fr_0.7fr_repeat(4,0.7fr)] items-center px-5 py-3 text-sm transition-colors hover:bg-[var(--color-elevated)]/40"
+                  >
+                    <div className="font-display tracking-tight text-[var(--color-text-primary)]">
+                      {row.network}
                     </div>
-                  );
-                })}
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+                      {row.category}
+                    </div>
+                    {COLS.map((c) => {
+                      const on = row[c];
+                      return (
+                        <div key={c} className="flex items-center justify-center">
+                          {on ? (
+                            <Check
+                              aria-label={`${COL_LABELS[c]} operated`}
+                              className="h-4 w-4 text-[var(--color-accent-trust)]"
+                            />
+                          ) : (
+                            <Minus
+                              aria-label="Not operated"
+                              className="h-3.5 w-3.5 text-[var(--color-text-muted)]/50"
+                            />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
 
           {/* Footer row — density note */}
           <div className="border-t border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/40 px-5 py-3 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
             {proof.rows.length} of 50+ networks shown · full list under NDA
+            <span className="ml-2 text-[var(--color-text-muted)]/60 md:hidden">· swipe →</span>
           </div>
         </div>
 

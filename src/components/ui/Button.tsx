@@ -21,7 +21,7 @@ type ButtonProps = {
 const base =
   "inline-flex items-center gap-2 rounded-[var(--radius-pill)] px-5 py-3 text-sm font-medium tracking-tight " +
   "transition-[background-color,border-color,box-shadow,transform,color] duration-200 ease-out " +
-  "hover:-translate-y-[1px] active:translate-y-0 " +
+  "[@media(hover:hover)]:hover:-translate-y-[1px] active:translate-y-0 " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/50 " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)]";
 

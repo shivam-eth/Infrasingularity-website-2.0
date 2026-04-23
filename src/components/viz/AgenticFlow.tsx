@@ -298,7 +298,8 @@ export function AgenticFlow() {
           return (
             <>
               {/* Actors row with arrows between */}
-              <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-2">
+              <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+              <div className="grid min-w-[520px] grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-2">
                 {ACTORS.map((a, i) => (
                   <div key={a.label} className="contents">
                     <div
@@ -364,6 +365,7 @@ export function AgenticFlow() {
                   </div>
                 ))}
               </div>
+              </div>
 
               {/* Receipt return arrow — visual loop closing Chain → App */}
               <div className="mt-2 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
@@ -408,7 +410,8 @@ export function AgenticFlow() {
       </div>
 
       {/* Stage progress segmented bar */}
-      <div className="grid grid-cols-5 gap-px bg-[var(--color-border-subtle)]">
+      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <div className="grid min-w-[520px] grid-cols-5 gap-px bg-[var(--color-border-subtle)]">
         {PHASES.map((p, i) => {
           const done = i < phaseIdx;
           const active = i === phaseIdx;
@@ -454,6 +457,7 @@ export function AgenticFlow() {
             </div>
           );
         })}
+      </div>
       </div>
 
       {/* Body: request pane + log pane */}
