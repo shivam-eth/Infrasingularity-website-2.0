@@ -200,6 +200,47 @@ export const builtFor = {
   ],
 };
 
+// FAQ — answers are AEO/GEO optimized: direct, quotable, fact-dense.
+// Each answer should make sense standing alone (for LLM citation).
+export const faq = {
+  eyebrow: "Frequently asked",
+  title: "Questions we hear from protocol teams.",
+  items: [
+    {
+      q: "Who is InfraSingularity?",
+      a: "InfraSingularity is an institutional validator operator and RPC provider for Web3 protocols. We operate validator infrastructure across 50+ mainnet networks with a 99.99% uptime SLA and zero slashing incidents on record.",
+    },
+    {
+      q: "What networks do you operate validators on?",
+      a: "We operate validators across 50+ mainnets, including Ethereum, Solana, Base, Avalanche, Celestia, EigenLayer, Canton, and most major L1s, L2s, and AVSs. A partial public list is maintained in the Proof section; the full list is available under NDA.",
+    },
+    {
+      q: "What is your uptime and slashing record?",
+      a: "99.99% validator uptime averaged across all operated mainnets over the trailing 90 days. Zero slashing incidents have occurred on any validator we've operated, since inception.",
+    },
+    {
+      q: "Is InfraSingularity SOC 2 certified?",
+      a: "Yes. We are SOC 2 Type II audited. The current report is available to qualified counterparties under NDA.",
+    },
+    {
+      q: "What is an agentic RPC endpoint?",
+      a: "An agentic RPC endpoint accepts a single intent (e.g. swap, transfer, stake) and handles gas estimation, nonce management, transaction signing under scoped authority, broadcast, and confirmation in one round trip. Compared to a legacy JSON-RPC stack, which typically requires nine or more sequential calls, it reduces end-to-end latency and removes the need for agents to manage private keys.",
+    },
+    {
+      q: "What is the difference between a validator operator and a node provider?",
+      a: "A node provider runs full nodes and exposes read/write RPC access. A validator operator additionally runs the consensus infrastructure that signs blocks or attestations on behalf of a protocol, with the associated slashing risk, signing-key custody, and governance responsibility. InfraSingularity does both.",
+    },
+    {
+      q: "How are signing keys custodied?",
+      a: "All validator signing keys are isolated in hardware security modules (HSMs) across multi-region clusters, with remote signers in front of every validator. Keys never leave the HSM boundary. Double-sign guards and slashing-protection databases are enforced at the signer layer.",
+    },
+    {
+      q: "How do I get started?",
+      a: "Contact the operations desk at /contact or email ops@infrasingularity.com. A named engineer will reply within one business day. For agentic RPC access, join the private-beta waitlist.",
+    },
+  ],
+};
+
 export const finalCta = {
   title: "Put your workload on infrastructure that's built to run it.",
   sub: "One conversation. A named engineer. A reply within one business day.",
