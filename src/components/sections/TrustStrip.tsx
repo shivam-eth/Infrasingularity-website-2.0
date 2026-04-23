@@ -104,11 +104,11 @@ export function TrustStrip() {
                     <Image
                       src={b.logo}
                       alt={`${b.label} logo`}
-                      width={isWide ? 1432 : 20}
-                      height={isWide ? 369 : 20}
-                      style={isWide ? { width: "auto" } : undefined}
+                      width={isWide ? 1432 : 100}
+                      height={isWide ? 369 : 100}
+                      style={{ width: "auto", height: "auto" }}
                       className={`object-contain ${
-                        isWide ? "h-5 max-w-full" : "h-5 w-5"
+                        isWide ? "h-5 max-w-full" : "max-h-5 max-w-5"
                       }`}
                     />
                   ) : (

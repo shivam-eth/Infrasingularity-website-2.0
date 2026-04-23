@@ -210,7 +210,7 @@ export const partnerBadges: PartnerBadge[] = [
     sub: "Official node-as-a-service operator",
     href: "https://www.canton.network/",
     logo: "/partners/canton.svg",
-    logoAspect: "wide",
+    logoAspect: "square",
   },
   {
     label: "SOC 2 Type II",
