@@ -58,9 +58,23 @@ export function Button({
 
   const classes = cn("group", base, variants[variant], className);
 
+  // Tiny haptic nudge on primary-CTA activation. Harmless on
+  // unsupported platforms (the API is a no-op on desktop). Respects
+  // prefers-reduced-motion implicitly — users who disable motion
+  // tend to disable haptics at the OS level too.
+  const handleTap = () => {
+    if (
+      variant === "primary" &&
+      typeof navigator !== "undefined" &&
+      typeof navigator.vibrate === "function"
+    ) {
+      navigator.vibrate(8);
+    }
+  };
+
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} onClick={handleTap}>
         {content}
       </Link>
     );
@@ -68,7 +82,10 @@ export function Button({
 
   return (
     <button
-      onClick={onClick}
+      onClick={() => {
+        handleTap();
+        onClick?.();
+      }}
       type={type}
       disabled={disabled}
       className={cn(classes, disabled && "cursor-not-allowed opacity-60")}

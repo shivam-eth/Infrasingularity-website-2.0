@@ -84,6 +84,7 @@ export function Hero() {
   return (
     <section
       ref={rootRef}
+      id="hero"
       className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-24"
     >
       <GridBackground />
@@ -198,11 +199,6 @@ export function Hero() {
 
       {/* Bottom hairline */}
       <div className="absolute inset-x-0 bottom-0 h-px hairline" />
-
-      {/* Editorial scroll cue — bottom-left */}
-      <div className="pointer-events-none absolute bottom-6 left-4 z-10 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-muted)] sm:left-6 sm:block lg:left-8">
-        01 / 08 · Operations
-      </div>
     </section>
   );
 }
