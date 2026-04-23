@@ -1,8 +1,8 @@
 export const hero = {
   eyebrow: "§ Validator Operations · RPC · Agentic Infrastructure",
   headline: {
-    core: "The infrastructure protocols run their validators on.",
-    agentic: "And the endpoints agents will transact through.",
+    core: "Institutional-grade infrastructure for every protocol.",
+    agentic: "Built to carry the autonomous agentic economy.",
   },
   sub: "Validator operations and RPC for 50+ mainnets — 99.99% SLA, zero slashing on record. The same infrastructure now exposes agent-native endpoints for autonomous execution.",
   primaryCta: { label: "Talk to the operations team", href: "/contact" },

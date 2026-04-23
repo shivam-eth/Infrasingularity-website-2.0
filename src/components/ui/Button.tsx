@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { useMagneticHover } from "@/components/motion/useMagneticHover";
 
 type Variant = "primary" | "secondary" | "ghost";
 
@@ -19,16 +17,24 @@ type ButtonProps = {
   disabled?: boolean;
 };
 
+// Refined hover: subtle 1px lift + shadow/color transition, no magnetic drift.
 const base =
-  "inline-flex items-center gap-2 rounded-[var(--radius-pill)] px-5 py-3 text-sm font-medium tracking-tight transition-colors duration-200 will-change-transform";
+  "inline-flex items-center gap-2 rounded-[var(--radius-pill)] px-5 py-3 text-sm font-medium tracking-tight " +
+  "transition-[background-color,border-color,box-shadow,transform,color] duration-200 ease-out " +
+  "hover:-translate-y-[1px] active:translate-y-0 " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/50 " +
+  "focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)]";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-[var(--color-accent)] text-[#0B1114] hover:bg-[var(--color-accent-soft)] shadow-[0_0_0_1px_rgba(143,181,198,0.22),0_6px_22px_-8px_rgba(143,181,198,0.28)]",
+    "bg-[var(--color-accent)] text-[#0B1114] hover:bg-[var(--color-accent-soft)] " +
+    "shadow-[0_0_0_1px_rgba(143,181,198,0.22),0_6px_22px_-8px_rgba(143,181,198,0.28)] " +
+    "hover:shadow-[0_0_0_1px_rgba(143,181,198,0.35),0_12px_30px_-10px_rgba(143,181,198,0.45)]",
   secondary:
-    "bg-[var(--color-card)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-white/25 hover:bg-white/[0.03]",
+    "bg-[var(--color-card)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] " +
+    "hover:border-white/25 hover:bg-white/[0.04]",
   ghost:
-    "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+    "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:translate-y-0",
 };
 
 export function Button({
@@ -41,9 +47,6 @@ export function Button({
   type = "button",
   disabled = false,
 }: ButtonProps) {
-  const ref = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
-  useMagneticHover(ref as React.RefObject<HTMLElement>, { strength: 0.25, max: 6 });
-
   const content = (
     <>
       <span>{children}</span>
@@ -57,11 +60,7 @@ export function Button({
 
   if (href) {
     return (
-      <Link
-        href={href}
-        className={classes}
-        ref={ref as React.RefObject<HTMLAnchorElement>}
-      >
+      <Link href={href} className={classes}>
         {content}
       </Link>
     );
@@ -73,7 +72,6 @@ export function Button({
       type={type}
       disabled={disabled}
       className={cn(classes, disabled && "cursor-not-allowed opacity-60")}
-      ref={ref as React.RefObject<HTMLButtonElement>}
     >
       {content}
     </button>
