@@ -54,6 +54,9 @@ const ACTIONS: Action[] = [
   { id: "faq",           label: "FAQ",                          hint: "Jump",    kind: "scroll",   target: "faq",    icon: FileText,  keywords: "questions answers" },
   { id: "agenticSection",label: "Agentic round trip demo",      hint: "Jump",    kind: "scroll",   target: "agentic",icon: Rocket,    keywords: "demo round trip atlas" },
 
+  // Reports & docs
+  { id: "report2025",    label: "2025 Operations Report",       hint: "PDF",     kind: "navigate", href: "/report/2025",         icon: FileText,  keywords: "annual report uptime slashing security pdf" },
+
   // Contact
   { id: "contact",       label: "Contact the operations desk",  kind: "navigate", href: "/contact",             icon: Mail,       keywords: "talk to us email support" },
   { id: "waitlist",      label: "Join agentic waitlist",        kind: "scroll",   target: "waitlist",           icon: Rocket,     keywords: "beta early access" },

@@ -33,7 +33,8 @@ const columns = [
     title: "Resources",
     items: [
       { label: "Security", href: "/security" },
-      { label: "Status", href: "https://status.infrasingularity.com" },
+      { label: "Status", href: "/status" },
+      { label: "2025 Operations Report", href: "/report/2025" },
       { label: "Responsible disclosure", href: "mailto:security@infrasingularity.com" },
     ],
   },
