@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+/**
+ * Default OG image — brass on near-black, editorial layout.
+ * Applied to any route that doesn't define its own opengraph-image.
+ */
 
+export const runtime = "edge";
 export const alt =
-  "InfraSingularity — Validator Operations & Agent-Ready Infrastructure for Web3";
+  "InfraSingularity — Institutional infrastructure for every protocol";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,214 +20,118 @@ export default async function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#07080B",
-          backgroundImage: [
-            "radial-gradient(circle at 18% 22%, rgba(143,181,198,0.22), transparent 55%)",
-            "radial-gradient(circle at 82% 78%, rgba(158,179,191,0.22), transparent 55%)",
-            "linear-gradient(180deg, #07080B 0%, #0B0D12 100%)",
-          ].join(", "),
-          padding: "80px",
+          justifyContent: "space-between",
+          padding: "72px 80px",
+          background: "#07080B",
+          color: "#F4F1EA",
+          fontFamily: "Georgia, serif",
           position: "relative",
-          color: "#E9ECF2",
-          fontFamily: "sans-serif",
         }}
       >
-        {/* Grid pattern overlay */}
+        {/* Faint grid — editorial engraving */}
         <div
           style={{
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-            maskImage:
-              "radial-gradient(ellipse at center, black 30%, transparent 70%)",
+              "linear-gradient(rgba(201,168,106,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,106,0.04) 1px, transparent 1px)",
+            backgroundSize: "80px 80px",
             display: "flex",
           }}
         />
 
-        {/* Top row — logo + wordmark */}
+        {/* Top rule */}
         <div
           style={{
             display: "flex",
+            justifyContent: "space-between",
             alignItems: "center",
-            gap: "14px",
+            fontFamily: "ui-monospace, monospace",
+            fontSize: 18,
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+            color: "#B8B4AA",
             position: "relative",
           }}
         >
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: "9999px",
-              background: "rgba(143,181,198,0.22)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div
               style={{
-                width: 22,
-                height: 22,
-                borderRadius: "9999px",
-                background: "rgba(143,181,198,0.85)",
+                width: 16,
+                height: 16,
+                borderRadius: 999,
+                background: "#C9A86A",
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
               }}
-            >
-              <div
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: "9999px",
-                  background: "#07080B",
-                }}
-              />
-            </div>
+            />
+            <span style={{ color: "#F4F1EA", letterSpacing: "-0.005em", fontFamily: "Georgia, serif", textTransform: "none", fontSize: 22 }}>
+              InfraSingularity
+            </span>
           </div>
-          <div
-            style={{
-              fontSize: 24,
-              fontWeight: 500,
-              letterSpacing: "-0.01em",
-            }}
-          >
-            InfraSingularity
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: 999,
+                background: "#6FE0A6",
+                display: "flex",
+              }}
+            />
+            <span>52 / 52 networks · live</span>
           </div>
-        </div>
-
-        {/* Eyebrow */}
-        <div
-          style={{
-            marginTop: "auto",
-            fontSize: 18,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color: "rgba(233,236,242,0.55)",
-            fontFamily: "monospace",
-            display: "flex",
-          }}
-        >
-          Validator Operations for Protocols · 50+ Mainnet Networks
         </div>
 
         {/* Headline */}
         <div
           style={{
             display: "flex",
-            flexWrap: "wrap",
+            flexDirection: "column",
             fontSize: 84,
-            fontWeight: 500,
-            letterSpacing: "-0.02em",
             lineHeight: 1.02,
-            marginTop: 24,
-            maxWidth: 1040,
+            letterSpacing: "-0.02em",
+            fontWeight: 300,
+            color: "#F4F1EA",
+            fontStyle: "italic",
+            position: "relative",
           }}
         >
-          <span style={{ color: "#F5F7FA" }}>The&nbsp;operations&nbsp;layer&nbsp;</span>
-          <span
-            style={{
-              background: "linear-gradient(90deg, #8FB5C6 0%, #9EB3BF 100%)",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          >
-            Web3&nbsp;protocols
-          </span>
-          <span style={{ color: "#F5F7FA" }}>&nbsp;run&nbsp;on.</span>
+          <span>Institutional infrastructure</span>
+          <span>for every protocol —</span>
+          <span style={{ color: "#C9A86A" }}>operated like it&rsquo;s Tuesday.</span>
         </div>
 
-        {/* Sub */}
+        {/* Bottom rule — stats */}
         <div
           style={{
-            marginTop: 28,
-            fontSize: 28,
-            lineHeight: 1.35,
-            color: "rgba(233,236,242,0.72)",
-            maxWidth: 980,
             display: "flex",
-          }}
-        >
-          Validator operations and RPC across 50+ mainnet networks. And the endpoints, payments, and settlement the agent economy will transact through.
-        </div>
-
-        {/* Bottom row */}
-        <div
-          style={{
-            marginTop: 56,
-            display: "flex",
-            alignItems: "center",
             justifyContent: "space-between",
-            gap: 24,
-            fontSize: 20,
-            color: "rgba(233,236,242,0.6)",
+            alignItems: "flex-end",
+            borderTop: "1px solid #1a1c22",
+            paddingTop: 28,
+            fontFamily: "ui-monospace, monospace",
+            fontSize: 14,
+            color: "#6F6A5F",
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            position: "relative",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 14,
-            }}
-          >
-            <span
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "8px 14px",
-                border: "1px solid rgba(143,181,198,0.35)",
-                borderRadius: 999,
-                color: "#8FB5C6",
-                fontSize: 16,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                fontFamily: "monospace",
-              }}
-            >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 999,
-                  background: "#8FB5C6",
-                  display: "flex",
-                }}
-              />
-              Live · 99.99% uptime
-            </span>
-            <span
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "8px 14px",
-                border: "1px solid rgba(158,179,191,0.35)",
-                borderRadius: 999,
-                color: "#9EB3BF",
-                fontSize: 16,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                fontFamily: "monospace",
-              }}
-            >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 999,
-                  background: "#9EB3BF",
-                  display: "flex",
-                }}
-              />
-              Agentic · Private beta
-            </span>
+          <div style={{ display: "flex", gap: 56 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <span>Uptime</span>
+              <span style={{ color: "#F4F1EA", fontSize: 32, letterSpacing: 0, fontFamily: "Georgia, serif", textTransform: "none" }}>99.99%</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <span>RPC p50</span>
+              <span style={{ color: "#F4F1EA", fontSize: 32, letterSpacing: 0, fontFamily: "Georgia, serif", textTransform: "none" }}>37ms</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <span>Slashing</span>
+              <span style={{ color: "#F4F1EA", fontSize: 32, letterSpacing: 0, fontFamily: "Georgia, serif", textTransform: "none" }}>0</span>
+            </div>
           </div>
-          <div style={{ display: "flex", fontSize: 20 }}>
-            infrasingularity.com
-          </div>
+          <span>infrasingularity.com</span>
         </div>
       </div>
     ),
