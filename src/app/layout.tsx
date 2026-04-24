@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { ScrollChrome } from "@/components/layout/ScrollChrome";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
 // Fraunces variable serif — editorial display typeface.
@@ -149,7 +150,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <ScrollChrome />
-        {children}
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
         <CommandPalette />
         <script
           type="application/ld+json"
