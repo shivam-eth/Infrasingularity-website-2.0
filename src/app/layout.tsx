@@ -3,6 +3,7 @@ import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CommandPalette } from "@/components/layout/CommandPalette";
+import { CookieBanner } from "@/components/layout/CookieBanner";
 import { ScrollChrome } from "@/components/layout/ScrollChrome";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
@@ -154,6 +155,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </SmoothScroll>
         <CommandPalette />
+        <CookieBanner />
         <script
           type="application/ld+json"
           // JSON.stringify is safe here — no user input
