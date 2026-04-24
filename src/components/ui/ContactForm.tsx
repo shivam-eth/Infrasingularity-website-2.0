@@ -177,7 +177,7 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p className="mt-4 text-xs text-[var(--color-agentic)]">
+        <p className="mt-4 text-xs text-[var(--color-signal-alert)]">
           Something went wrong. Check your email and try again.
         </p>
       )}
@@ -186,7 +186,7 @@ export function ContactForm() {
 }
 
 const inputCls =
-  "mt-2 block w-full rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-bg)]/60 px-3 py-2.5 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] transition-colors focus:border-[var(--color-accent)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20";
+  "mt-2 block w-full rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-canvas)]/60 px-3 py-2.5 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] transition-colors focus:border-[var(--color-accent)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20";
 
 function Field({
   label,

@@ -271,7 +271,7 @@ export function AgenticFlow() {
       </div>
 
       {/* System diagram — four actors with live data-flow arrows */}
-      <div className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg)]/70 px-4 py-5">
+      <div className="border-b border-[var(--color-border-subtle)] bg-[var(--color-canvas)]/70 px-4 py-5">
         {(() => {
           // Which actor is "working" at each phase, and which arrow is live.
           // Actors:   0=App  1=Agent  2=Agentic RPC  3=Chain
@@ -418,7 +418,7 @@ export function AgenticFlow() {
           return (
             <div
               key={p.id}
-              className="relative bg-[var(--color-bg)] px-3 py-1.5"
+              className="relative bg-[var(--color-canvas)] px-3 py-1.5"
             >
               <div className="flex items-baseline justify-between">
                 <span
