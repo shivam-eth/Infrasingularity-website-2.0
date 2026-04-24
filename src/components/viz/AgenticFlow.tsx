@@ -24,12 +24,12 @@ type Phase = {
 
 const REQUEST_BODY = `POST /v1/intents
 {
-  "agent_id": "agt_8f3c91a2",
+  "agent":    "atlas_8f3c91a2",
   "action":   "swap",
-  "from":     { "token": "USDC", "chain": "base", "amount": "250.00" },
-  "to":       { "token": "ETH",  "chain": "base" },
+  "from":     { "token": "USDC", "chain": "base", "amount": "50000" },
+  "to":       { "token": "wETH", "chain": "base" },
   "max_slippage_bps": 30,
-  "deadline": "2026-04-21T18:30:00Z"
+  "deadline": "2026-04-23T18:30:00Z"
 }`;
 
 const tokenClass = "text-[var(--color-text-muted)]";
@@ -43,13 +43,13 @@ const PHASES: Phase[] = [
     accent: "cyan",
     latencyMs: 12,
     userStep: "Agent asks",
-    narration: "An agent asks to swap 250 USDC for ETH on Base.",
+    narration: "Atlas, an autonomous agent, asks to swap 50,000 USDC for wETH on Base.",
     log: (
       <>
         <span className={tokenClass}>▸</span>{" "}
         <span className="text-[var(--color-text-primary)]">intent.received</span>{" "}
         <span className={tokenClass}>agent=</span>
-        <span className={valClass}>agt_8f3c…</span>{" "}
+        <span className={valClass}>atlas_8f3c…</span>{" "}
         <span className={tokenClass}>action=</span>
         <span className={valClass}>swap</span>
       </>
@@ -271,7 +271,7 @@ export function AgenticFlow() {
       </div>
 
       {/* System diagram — four actors with live data-flow arrows */}
-      <div className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg)]/70 px-4 py-5">
+      <div className="border-b border-[var(--color-border-subtle)] bg-[var(--color-canvas)]/70 px-4 py-5">
         {(() => {
           // Which actor is "working" at each phase, and which arrow is live.
           // Actors:   0=App  1=Agent  2=Agentic RPC  3=Chain
@@ -418,7 +418,7 @@ export function AgenticFlow() {
           return (
             <div
               key={p.id}
-              className="relative bg-[var(--color-bg)] px-3 py-1.5"
+              className="relative bg-[var(--color-canvas)] px-3 py-1.5"
             >
               <div className="flex items-baseline justify-between">
                 <span

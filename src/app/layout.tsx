@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { CommandPalette } from "@/components/layout/CommandPalette";
+import { CookieBanner } from "@/components/layout/CookieBanner";
+import { ScrollChrome } from "@/components/layout/ScrollChrome";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
-const display = Space_Grotesk({
+// Fraunces variable serif — editorial display typeface.
+// Axes: opsz (optical size), SOFT (softness), WONK (quirk).
+// We keep SOFT moderate and WONK off for institutional restraint.
+const display = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
+  axes: ["SOFT", "opsz"],
 });
 
 const body = Inter({
@@ -72,15 +80,64 @@ export const metadata: Metadata = {
   ],
 };
 
-const organizationJsonLd = {
+// Structured data — multiple graph nodes in one JSON-LD payload.
+// Organization + WebSite + core Service entries. Keep names + URLs
+// stable so LLMs reconcile across crawls.
+const structuredDataJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "InfraSingularity",
-  url: SITE_URL,
-  logo: `${SITE_URL}/icon`,
-  description:
-    "Validator operations and RPC for 50+ mainnet Web3 networks, and agent-ready infrastructure built on top.",
-  sameAs: [] as string[],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "InfraSingularity",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon`,
+      description:
+        "Institutional validator operations, low-latency RPC, and agent-native infrastructure for 50+ mainnet Web3 networks.",
+      sameAs: [] as string[],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "InfraSingularity",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}/#service-validator`,
+      name: "Validator Infrastructure",
+      serviceType: "Blockchain Validator Operations",
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "Global",
+      description:
+        "Institutional validator infrastructure across 50+ mainnets with a 99.99% uptime SLA and zero slashing incidents on record. HSM-backed key custody, multi-region clusters, SOC 2 Type II audited.",
+      url: `${SITE_URL}/infrastructure/validator`,
+    },
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}/#service-rpc`,
+      name: "RPC Infrastructure",
+      serviceType: "Blockchain RPC / Node-as-a-Service",
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "Global",
+      description:
+        "Low-latency RPC infrastructure delivering ~37ms median response from 12 regions. Dedicated throughput tiers, WebSocket, archive, and trace RPC support across 50+ networks.",
+      url: `${SITE_URL}/infrastructure/rpc`,
+    },
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}/#service-agentic`,
+      name: "Agentic RPC",
+      serviceType: "Autonomous Agent Settlement Infrastructure",
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "Global",
+      description:
+        "Intent-based RPC endpoint for autonomous agents. Accepts a single intent, resolves pricing, signs under scoped authority, and settles on-chain — in one round trip. Private beta.",
+      url: `${SITE_URL}/agentic`,
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -93,11 +150,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        {children}
+        <ScrollChrome />
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
+        <CommandPalette />
+        <CookieBanner />
         <script
           type="application/ld+json"
           // JSON.stringify is safe here — no user input
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredDataJsonLd) }}
         />
         <Analytics />
         <SpeedInsights />

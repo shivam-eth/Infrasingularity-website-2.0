@@ -8,6 +8,7 @@ import { AgenticInfra } from "@/components/sections/AgenticInfra";
 import { InfraPlatform } from "@/components/sections/InfraPlatform";
 import { Security } from "@/components/sections/Security";
 import { Proof } from "@/components/sections/Proof";
+import { FAQ, FAQJsonLd } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export default function HomePage() {
@@ -22,10 +23,12 @@ export default function HomePage() {
         <InfraPlatform />
         <Security />
         <Proof />
+        <FAQ />
         <FinalCTA />
       </main>
       <Footer />
       <StickyContact />
+      <FAQJsonLd />
     </>
   );
 }

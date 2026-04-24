@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Rocket,
   ShieldCheck,
@@ -8,18 +8,70 @@ import {
   Activity,
   KeyRound,
 } from "lucide-react";
+import { gsap, ScrollTrigger } from "@/components/motion/gsap-register";
 import { Container } from "@/components/layout/Container";
 import { SectionMarker } from "@/components/ui/SectionMarker";
 import { Button } from "@/components/ui/Button";
-import { ValidatorDashboardMock } from "@/components/viz/ValidatorDashboardMock";
 import { protocolOps as staking } from "@/content/copy";
-import { useScrollReveal } from "@/components/motion/useScrollReveal";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 
 const icons = [Rocket, ShieldCheck, Handshake, Activity, KeyRound];
 
+/**
+ * InstitutionalStaking — "The 5 Operating Principles"
+ *
+ * Scrollytelling layout:
+ *   - Left (sticky on desktop): a single oversized serif headline that
+ *     swaps as the active capability changes. This is the quotable line.
+ *   - Right (scrolls): five capability cards, one per operating principle.
+ *     Each card's ScrollTrigger sets itself active when it enters the
+ *     viewport center; the left column syncs.
+ *
+ * Mobile: pin/sticky disabled — each card renders its own headline inline.
+ * One motion language (opacity + y=8), no scale, no slide-from-side.
+ */
 export function InstitutionalStaking() {
   const rootRef = useRef<HTMLElement>(null);
-  useScrollReveal(rootRef, { selector: "[data-reveal]", stagger: 0.07 });
+  const [active, setActive] = useState(0);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+
+    const ctx = gsap.context(() => {
+      // Reveal — every [data-reveal] element rises on enter.
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+        gsap.from(el, {
+          y: 16,
+          autoAlpha: 0,
+          duration: 0.6,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        });
+      });
+
+      // Capability tracker — desktop only. Each card reports into view.
+      if (reduced) return;
+      const cards = gsap.utils.toArray<HTMLElement>("[data-capability]");
+      cards.forEach((card, i) => {
+        ScrollTrigger.create({
+          trigger: card,
+          start: "top 55%",
+          end: "bottom 55%",
+          onEnter: () => setActive(i),
+          onEnterBack: () => setActive(i),
+        });
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [reduced]);
+
+  const activeCap = staking.capabilities[active];
 
   return (
     <section
@@ -28,67 +80,127 @@ export function InstitutionalStaking() {
       className="relative py-28 md:py-36"
     >
       <Container>
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
-          {/* Copy column */}
-          <div className="lg:col-span-7">
-            <div data-reveal>
-              <SectionMarker number="01" label="Validator Operations" tone="accent" />
-            </div>
-            <h2
-              data-reveal
-              className="mt-6 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-5xl"
-            >
-              {staking.title}
-            </h2>
-            <p
-              data-reveal
-              className="mt-5 max-w-xl text-[17px] text-[var(--color-text-secondary)]"
-            >
-              {staking.sub}
-            </p>
+        <div data-reveal>
+          <SectionMarker number="02" label="Operating Principles" tone="accent" />
+        </div>
+        <h2
+          data-reveal
+          className="mt-6 max-w-3xl font-display-editorial text-4xl font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-5xl lg:text-[3.5rem]"
+        >
+          {staking.title}
+        </h2>
+        <p
+          data-reveal
+          className="mt-5 max-w-2xl text-[17px] leading-[1.65] text-[var(--color-text-secondary)] text-pretty"
+        >
+          {staking.sub}
+        </p>
 
-            <ul className="mt-12 space-y-5">
-              {staking.capabilities.map((cap, i) => {
-                const Icon = icons[i % icons.length];
-                return (
+        {/* Scrollytelling grid — sticky headline left, cards right */}
+        <div className="mt-16 grid grid-cols-1 gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-12">
+          {/* Sticky headline column (desktop). Hidden on mobile — mobile
+              shows each card's own headline inline. */}
+          <aside className="hidden lg:col-span-5 lg:block">
+            <div className="sticky top-32">
+              <div
+                aria-hidden
+                className="mb-6 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-muted)]"
+              >
+                {String(active + 1).padStart(2, "0")} / 05 · {activeCap.title}
+              </div>
+
+              {/* Oversized serif headline. Swaps on active change.
+                  The key= forces a remount so the fade replays. */}
+              <blockquote
+                key={`cap-${active}`}
+                className="animate-[fadeSlide_0.45s_ease-out] font-display-editorial text-[2.25rem] font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] xl:text-[2.75rem]"
+              >
+                <span className="text-[var(--color-accent)]">“</span>
+                {activeCap.headline}
+                <span className="text-[var(--color-accent)]">”</span>
+              </blockquote>
+
+              {/* Progress rail — 5 segments, active segment in brass */}
+              <ol className="mt-10 flex items-center gap-2" aria-hidden>
+                {staking.capabilities.map((_, i) => (
                   <li
-                    key={cap.title}
-                    data-reveal
-                    className="group flex gap-4 rounded-[var(--radius-card)] border border-transparent p-3 transition-colors hover:border-[var(--color-border-subtle)] hover:bg-white/[0.02]"
-                  >
-                    <div className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-card)]">
-                      <Icon className="h-5 w-5 text-[var(--color-accent)]" />
+                    key={i}
+                    className={`h-[2px] flex-1 rounded-full transition-colors duration-500 ${
+                      i <= active
+                        ? "bg-[var(--color-accent)]"
+                        : "bg-[var(--color-border-subtle)]"
+                    }`}
+                  />
+                ))}
+              </ol>
+            </div>
+          </aside>
+
+          {/* Capability cards — scroll-linked */}
+          <ol className="lg:col-span-7 lg:space-y-10">
+            {staking.capabilities.map((cap, i) => {
+              const Icon = icons[i % icons.length];
+              const isActive = i === active;
+              return (
+                <li
+                  key={cap.title}
+                  data-capability
+                  data-reveal
+                  className={`relative mb-8 rounded-[var(--radius-card)] border p-6 transition-colors duration-500 lg:mb-0 lg:p-8 ${
+                    isActive
+                      ? "border-[var(--color-accent)]/30 bg-[var(--color-elevated)]/70"
+                      : "border-[var(--color-border-subtle)] bg-[var(--color-card)]/50"
+                  }`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-card)]">
+                      <Icon
+                        className={`h-5 w-5 transition-colors duration-500 ${
+                          isActive
+                            ? "text-[var(--color-accent)]"
+                            : "text-[var(--color-text-muted)]"
+                        }`}
+                      />
                     </div>
-                    <div>
-                      <div className="font-display text-base font-medium tracking-tight">
-                        {cap.title}
+                    <div className="min-w-0">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+                        {String(i + 1).padStart(2, "0")} · {cap.title}
                       </div>
-                      <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+
+                      {/* Mobile-only inline headline — desktop uses sticky column */}
+                      <h3 className="mt-3 font-display-editorial text-[1.5rem] font-light leading-[1.15] tracking-tight text-[var(--color-text-primary)] lg:hidden">
+                        <span className="text-[var(--color-accent)]">“</span>
+                        {cap.headline}
+                        <span className="text-[var(--color-accent)]">”</span>
+                      </h3>
+
+                      <p className="mt-3 text-[15px] leading-[1.7] text-[var(--color-text-secondary)] text-pretty">
                         {cap.body}
                       </p>
                     </div>
-                  </li>
-                );
-              })}
-            </ul>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
 
-            <div data-reveal className="mt-10 flex flex-wrap gap-3">
-              {staking.ctas.map((c) => (
-                <Button key={c.href} href={c.href} variant={c.variant}>
-                  {c.label}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          {/* Visual column (sticky on desktop) */}
-          <div className="lg:col-span-5">
-            <div data-reveal className="lg:sticky lg:top-28">
-              <ValidatorDashboardMock />
-            </div>
-          </div>
+        <div data-reveal className="mt-14 flex flex-wrap gap-3 lg:mt-20">
+          {staking.ctas.map((c) => (
+            <Button key={c.href} href={c.href} variant={c.variant}>
+              {c.label}
+            </Button>
+          ))}
         </div>
       </Container>
+
+      {/* Keyframe for the headline cross-fade */}
+      <style jsx>{`
+        @keyframes fadeSlide {
+          from { opacity: 0; transform: translateY(8px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </section>
   );
 }

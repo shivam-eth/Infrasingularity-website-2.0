@@ -1,29 +1,41 @@
 @import "tailwindcss";
 
 @theme {
+  /* Canvas — deep, warm near-black. Never pure #000. */
   --color-canvas: #07080B;
-  --color-elevated: #0E1014;
-  --color-card: #121419;
+  --color-elevated: #0D0F14;
+  --color-card: #111319;
 
-  --color-border-subtle: rgba(255, 255, 255, 0.06);
-  --color-border-strong: rgba(255, 255, 255, 0.12);
+  --color-border-subtle: rgba(244, 241, 234, 0.06);
+  --color-border-strong: rgba(244, 241, 234, 0.14);
 
-  --color-text-primary: #F5F6F8;
-  --color-text-secondary: #9CA3AF;
-  --color-text-muted: #5B6472;
+  /* Ink — warm off-white, editorial. Never cold #FFF. */
+  --color-text-primary: #F4F1EA;
+  --color-text-secondary: #B8B4AA;
+  --color-text-muted: #6F6A5F;
 
-  /* Unified brand palette — institutional muted teal is the single
-     accent. agentic + trust are restrained neighbours used only for
-     status semantics (private beta, live). No vibrant colors. */
-  --color-accent: #8FB5C6;         /* rgb(143,181,198) — muted steel-teal */
-  --color-accent-soft: #A6C6D4;
-  --color-accent-agentic: #9EB3BF;
-  --color-accent-trust: #8FC2B1;
+  /* Brand — burnished brass. One accent, institutional.
+     Nothing else in this category owns it. */
+  --color-accent: #C9A86A;          /* brass */
+  --color-accent-soft: #D6B97E;     /* lifted brass */
+  --color-accent-ink: #0B0906;      /* ink on brass buttons */
 
-  --radius-card: 16px;
+  /* Signal — reserved strictly for live operational semantics.
+     Do not use for decoration. */
+  --color-signal-live: #6FE0A6;
+  --color-signal-alert: #E88A6F;
+
+  /* Back-compat aliases — existing components reference these.
+     Kept to avoid a blast radius; map onto the new system. */
+  --color-accent-agentic: #D6B97E;
+  --color-accent-trust: #6FE0A6;
+
+  --radius-card: 14px;
   --radius-pill: 999px;
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* Fraunces drives display — a variable serif tuned for editorial
+     weight. Inter for UI, JetBrains Mono for data. */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -39,31 +51,39 @@
   }
 
   body {
-    min-height: 100vh;
+    min-height: 100dvh;
     background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(143, 181, 198, 0.06), transparent 60%),
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(201, 168, 106, 0.045), transparent 60%),
       var(--color-canvas);
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(143, 181, 198, 0.28);
+    background: rgba(201, 168, 106, 0.28);
     color: var(--color-text-primary);
   }
 }
 
 @layer utilities {
-  .font-display { font-family: var(--font-display); }
+  .font-display { font-family: var(--font-display); font-optical-sizing: auto; }
   .font-body    { font-family: var(--font-body); }
   .font-mono    { font-family: var(--font-mono); }
 
   .text-balance { text-wrap: balance; }
   .text-pretty  { text-wrap: pretty; }
 
+  /* Editorial display weight axis — Fraunces variable.
+     Soft axis (SOFT) tames the serifs; Opsz=144 engages display optical sizing. */
+  .font-display-editorial {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+    letter-spacing: -0.02em;
+  }
+
   .grid-bg {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      linear-gradient(rgba(244, 241, 234, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 241, 234, 0.035) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black 40%, transparent 75%);
   }
@@ -77,6 +97,22 @@
       transparent
     );
   }
+
+  /* Pulse used by live-status dots in the ops desk + proof table.
+     Small, slow — never distracting. */
+  @keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+  .live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-signal-live);
+    box-shadow: 0 0 0 3px rgba(111, 224, 166, 0.12);
+    animation: live-pulse 2.4s ease-in-out infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -86,4 +122,5 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .live-dot { animation: none !important; }
 }

@@ -10,8 +10,8 @@ const links = [
   { label: "Validators", href: "/validators" },
   { label: "Infrastructure", href: "/infrastructure" },
   { label: "Agentic", href: "/agentic" },
+  { label: "Status", href: "/status" },
   { label: "Security", href: "/security" },
-  { label: "Networks", href: "/networks" },
 ];
 
 export function Navbar() {
@@ -82,6 +82,20 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* ⌘K hint — opens the CommandPalette. Keyboard-first users
+              already know the shortcut; this is for the rest. */}
+          <button
+            type="button"
+            aria-label="Open command palette"
+            onClick={() => window.dispatchEvent(new CustomEvent("cmdk:open"))}
+            className="hidden items-center gap-1.5 rounded-full border border-[var(--color-border-subtle)] px-3 py-1.5 font-mono text-[11px] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-primary)] md:inline-flex"
+          >
+            <span>Search</span>
+            <kbd className="rounded bg-[var(--color-card)] px-1.5 py-0.5 text-[10px]">
+              ⌘K
+            </kbd>
+          </button>
+
           <Button
             href="/contact"
             variant="primary"

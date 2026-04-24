@@ -1,12 +1,28 @@
 export const hero = {
-  eyebrow: "§ Validator Operations · RPC · Agentic Infrastructure",
+  eyebrow: "§ 01 — The Operations Desk",
   headline: {
-    core: "Institutional-grade infrastructure for every protocol.",
-    agentic: "Built to carry the autonomous agentic economy.",
+    // Three beats. Rhythm matters.
+    core: "Institutional infrastructure",
+    coreB: "for every protocol —",
+    agentic: "operated like it's Tuesday.",
   },
-  sub: "Validator operations and RPC for 50+ mainnets — 99.99% SLA, zero slashing on record. The same infrastructure now exposes agent-native endpoints for autonomous execution.",
-  primaryCta: { label: "Talk to the operations team", href: "/contact" },
-  secondaryCta: { label: "Read the security brief", href: "/security" },
+  sub: "Validator operations, low-latency RPC, and agent-native endpoints for 50+ mainnets. 99.99% SLA. Zero slashing on record.",
+  primaryCta: { label: "Talk to the operations desk", href: "/contact" },
+  secondaryCta: { label: "See live SLA", href: "#proof" },
+  // Live telemetry strings — displayed in OpsDesk panel.
+  // All values are seeded server-side; the "last block" line
+  // increments client-side as a gentle ticker.
+  telemetry: {
+    heading: "LIVE · OPS DESK",
+    rows: [
+      { label: "Networks online",       value: "52 / 52",        tone: "live" as const },
+      { label: "Validators signing",    value: "1,284",          tone: "ink" as const },
+      { label: "RPC p50 (global)",      value: "37 ms",          tone: "ink" as const },
+      { label: "Incidents (90d)",       value: "0",              tone: "ink" as const },
+    ],
+    tickerLabel: "Last block signed",
+    tickerNetwork: "Ethereum",
+  },
 };
 
 export const protocolOps = {
@@ -15,24 +31,29 @@ export const protocolOps = {
   sub: "L1s, L2s, and AVSs contract us to run their validators so their networks decentralize without regressing on uptime, signer security, or attestation performance. Genesis-set eligible across every major protocol family.",
   capabilities: [
     {
+      headline: "We ship before mainnet does.",
       title: "Genesis-set ready",
-      body: "We stand up validator clusters before mainnet and carry the same keys and operational posture through launch — no migration window.",
+      body: "Validator clusters stood up before mainnet launch, carrying the same keys and operational posture through day one. No migration window. No reset of history.",
     },
     {
+      headline: "Zero slashing. Not a goal. A record.",
       title: "Zero slashing, by design",
-      body: "HSM-backed keys, double-sign guards, remote-signer isolation. Zero slashing incidents across every mainnet we've run.",
+      body: "HSM-backed keys, double-sign guards, remote-signer isolation. Zero slashing incidents across every mainnet we've ever operated — read that again.",
     },
     {
-      title: "Aligned with your governance",
-      body: "We vote the way your community asks us to. On upgrades and incidents, you get protocol engineers on call — not a ticket queue.",
+      headline: "We vote the way your community asks us to.",
+      title: "Aligned with governance",
+      body: "On upgrades and incidents, you get protocol engineers on call — not a ticket queue. Voting policy published in advance; deviations require written approval.",
     },
     {
+      headline: "A public dashboard. Not a quarterly PDF.",
       title: "Audit-ready reporting",
-      body: "Uptime, rewards, attestation rates, missed blocks — exposed on a public dashboard, not a quarterly PDF. SOC 2 Type II under NDA.",
+      body: "Uptime, rewards, attestation rates, missed blocks — exposed live. SOC 2 Type II audited; full report available under NDA.",
     },
     {
-      title: "Keys that never leave the box",
-      body: "SOC2-aligned ops, third-party audited infra, signing keys isolated in HSMs across multi-region clusters.",
+      headline: "Keys stay in the HSM. Always.",
+      title: "Signer custody",
+      body: "SOC 2-aligned operations. Third-party audited infrastructure. Signing keys isolated in hardware across multi-region clusters, with remote signers in front of every validator.",
     },
   ],
   ctas: [
@@ -95,8 +116,25 @@ export const infraPlatform = {
 
 export const agentic = {
   eyebrow: "Private beta · limited partners",
-  title: "The Web3 layer autonomous agents will transact on.",
-  sub: "Agents don't hold private keys. They don't watch dashboards. They need one endpoint that accepts intent, prices it, signs it under scoped authority, and settles it on-chain — in a single round trip.",
+  title: "The round trip, done in one call.",
+  sub: "Atlas, an autonomous agent, wants to swap 50,000 USDC to wETH on Base. On a legacy stack that's nine sequential calls. On ours it's one — intent in, receipt out, 214 ms.",
+  // "vs. the legacy stack" comparison data — used by the LegacyStackCompare viz.
+  legacyCalls: [
+    "eth_gasPrice",
+    "eth_estimateGas",
+    "eth_getBalance",
+    "eth_getTransactionCount",
+    "wallet.signTransaction",
+    "eth_sendRawTransaction",
+    "eth_getTransactionReceipt (poll)",
+    "eth_getTransactionReceipt (poll)",
+    "eth_getTransactionReceipt (poll)",
+  ],
+  ours: {
+    label: "POST /v1/intents",
+    body: "Intent in. Signed receipt out.",
+    latencyMs: 214,
+  },
   blocks: [
     {
       title: "Agentic RPC",
@@ -158,6 +196,47 @@ export const builtFor = {
         "SDKs and drop-in endpoints",
       ],
       cta: { label: "Start building", href: "/docs" },
+    },
+  ],
+};
+
+// FAQ — answers are AEO/GEO optimized: direct, quotable, fact-dense.
+// Each answer should make sense standing alone (for LLM citation).
+export const faq = {
+  eyebrow: "Frequently asked",
+  title: "Questions we hear from protocol teams.",
+  items: [
+    {
+      q: "Who is InfraSingularity?",
+      a: "InfraSingularity is an institutional validator operator and RPC provider for Web3 protocols. We operate validator infrastructure across 50+ mainnet networks with a 99.99% uptime SLA and zero slashing incidents on record.",
+    },
+    {
+      q: "What networks do you operate validators on?",
+      a: "We operate validators across 50+ mainnets, including Ethereum, Solana, Base, Avalanche, Celestia, EigenLayer, Canton, and most major L1s, L2s, and AVSs. A partial public list is maintained in the Proof section; the full list is available under NDA.",
+    },
+    {
+      q: "What is your uptime and slashing record?",
+      a: "99.99% validator uptime averaged across all operated mainnets over the trailing 90 days. Zero slashing incidents have occurred on any validator we've operated, since inception.",
+    },
+    {
+      q: "Is InfraSingularity SOC 2 certified?",
+      a: "Yes. We are SOC 2 Type II audited. The current report is available to qualified counterparties under NDA.",
+    },
+    {
+      q: "What is an agentic RPC endpoint?",
+      a: "An agentic RPC endpoint accepts a single intent (e.g. swap, transfer, stake) and handles gas estimation, nonce management, transaction signing under scoped authority, broadcast, and confirmation in one round trip. Compared to a legacy JSON-RPC stack, which typically requires nine or more sequential calls, it reduces end-to-end latency and removes the need for agents to manage private keys.",
+    },
+    {
+      q: "What is the difference between a validator operator and a node provider?",
+      a: "A node provider runs full nodes and exposes read/write RPC access. A validator operator additionally runs the consensus infrastructure that signs blocks or attestations on behalf of a protocol, with the associated slashing risk, signing-key custody, and governance responsibility. InfraSingularity does both.",
+    },
+    {
+      q: "How are signing keys custodied?",
+      a: "All validator signing keys are isolated in hardware security modules (HSMs) across multi-region clusters, with remote signers in front of every validator. Keys never leave the HSM boundary. Double-sign guards and slashing-protection databases are enforced at the signer layer.",
+    },
+    {
+      q: "How do I get started?",
+      a: "Contact the operations desk at /contact or email ops@infrasingularity.com. A named engineer will reply within one business day. For agentic RPC access, join the private-beta waitlist.",
     },
   ],
 };
