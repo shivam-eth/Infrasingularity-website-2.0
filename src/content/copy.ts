@@ -4,9 +4,9 @@ export const hero = {
     // Three beats. Rhythm matters.
     core: "Institutional infrastructure",
     coreB: "for every protocol —",
-    agentic: "operated like it's Tuesday.",
+    agentic: "zero slashing. zero downtime. proven.",
   },
-  sub: "Validator operations, low-latency RPC, and agent-native endpoints for 50+ mainnets. 99.99% SLA. Zero slashing on record.",
+  sub: "We run validators, RPC, and agent-native endpoints across 50+ mainnets. 99.99% uptime SLA. Zero slashing incidents on record.",
   primaryCta: { label: "Talk to the operations desk", href: "/contact" },
   secondaryCta: { label: "See live SLA", href: "#proof" },
   // Live telemetry strings — displayed in OpsDesk panel.
@@ -21,7 +21,7 @@ export const hero = {
       { label: "Incidents (90d)",       value: "0",              tone: "ink" as const },
     ],
     tickerLabel: "Last block signed",
-    tickerNetwork: "Ethereum",
+    tickerNetworks: ["Ethereum", "Cosmos", "Solana", "Babylon", "Aztec", "Avail", "Canton", "Sui", "Celestia", "Near"],
   },
 };
 

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* Canvas — deep cool-dark. Sourced from brand PDF deck. */
-  --color-canvas: #0E0E14;
-  --color-elevated: #13131C;
-  --color-card: #18181F;
+  /* Canvas — full black, per brand direction. */
+  --color-canvas: #000000;
+  --color-elevated: #0C0C12;
+  --color-card: #111118;
 
   /* Borders carry a faint violet tint — ties to accent without
      overwhelming low-density areas. */
@@ -55,7 +55,7 @@
   body {
     min-height: 100dvh;
     background:
-      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(155, 127, 232, 0.06), transparent 60%),
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(155, 127, 232, 0.07), transparent 55%),
       var(--color-canvas);
     overflow-x: hidden;
   }

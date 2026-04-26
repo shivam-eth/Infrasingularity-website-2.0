@@ -97,7 +97,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            "radial-gradient(ellipse 65% 55% at 35% 45%, rgba(7,8,11,0.78) 0%, rgba(7,8,11,0.55) 40%, rgba(7,8,11,0) 75%)",
+            "radial-gradient(ellipse 65% 55% at 35% 45%, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.58) 40%, rgba(0,0,0,0) 75%)",
         }}
       />
 

@@ -17,18 +17,25 @@ export function OpsDesk() {
   const { telemetry } = hero;
 
   // Seed the "seconds ago" ticker deterministically to avoid hydration
-  // mismatch. Start at 2s, creep upward, reset around 12s (Ethereum
-  // block cadence). The number is theatrical, not literal.
+  // mismatch. Start at 2s, creep upward, reset around 12s (average
+  // block cadence across networks). The number is theatrical, not literal.
   const [secondsAgo, setSecondsAgo] = useState(2);
+  const [networkIdx, setNetworkIdx] = useState(0);
+  const networks = telemetry.tickerNetworks;
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const id = window.setInterval(() => {
-      setSecondsAgo((s) => (s >= 12 ? 1 : s + 1));
+      setSecondsAgo((s) => {
+        const next = s >= 12 ? 1 : s + 1;
+        // Rotate network every time the counter resets — signals multi-chain
+        if (next === 1) setNetworkIdx((i) => (i + 1) % networks.length);
+        return next;
+      });
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [networks.length]);
 
   return (
     <aside
@@ -80,7 +87,7 @@ export function OpsDesk() {
           <span aria-live="polite">{secondsAgo}s</span>{" "}
           <span className="text-[var(--color-text-muted)]">ago ·</span>{" "}
           <span className="text-[var(--color-accent)]">
-            {telemetry.tickerNetwork}
+            {networks[networkIdx]}
           </span>
         </span>
       </div>
