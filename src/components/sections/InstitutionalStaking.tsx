@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Rocket,
   ShieldCheck,
@@ -22,18 +22,79 @@ const icons = [Rocket, ShieldCheck, Handshake, Activity, KeyRound];
  *
  * Scrollytelling layout:
  *   - Left (sticky on desktop): a single oversized serif headline that
- *     swaps as the active capability changes. This is the quotable line.
- *   - Right (scrolls): five capability cards, one per operating principle.
- *     Each card's ScrollTrigger sets itself active when it enters the
- *     viewport center; the left column syncs.
+ *     crossfades as the active capability changes.
+ *   - Right (scrolls): five capability cards.
  *
- * Mobile: pin/sticky disabled — each card renders its own headline inline.
- * One motion language (opacity + y=8), no scale, no slide-from-side.
+ * Transition strategy:
+ *   - `displayActive` drives what renders. It only updates while the
+ *     headline is invisible (opacity 0) — so there is no content snap.
+ *   - GSAP runs: fade-out → React updates DOM → fade-in. Clean crossfade,
+ *     zero flicker, no key= remount.
+ *   - `activeRef` is updated immediately on scroll to prevent double-fires
+ *     during fast scrolling.
  */
 export function InstitutionalStaking() {
-  const rootRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
-  const reduced = useReducedMotion();
+  const rootRef        = useRef<HTMLElement>(null);
+  const headlineRef    = useRef<HTMLQuoteElement>(null);
+  const counterRef     = useRef<HTMLDivElement>(null);
+  const railRef        = useRef<HTMLOListElement>(null);
+  const isAnimating    = useRef(false);
+  const activeRef      = useRef(0);
+  const reduced        = useReducedMotion();
+
+  // displayActive drives rendering — updated only when el is invisible.
+  const [displayActive, setDisplayActive] = useState(0);
+
+  const switchTo = useCallback(
+    (i: number) => {
+      if (i === activeRef.current) return;
+      activeRef.current = i;
+
+      if (reduced || !headlineRef.current) {
+        setDisplayActive(i);
+        return;
+      }
+
+      // If already animating, snap immediately so we don't queue stale states.
+      if (isAnimating.current) {
+        gsap.killTweensOf([headlineRef.current, counterRef.current]);
+        isAnimating.current = false;
+      }
+
+      isAnimating.current = true;
+      const els = [headlineRef.current, counterRef.current].filter(Boolean);
+
+      // Phase 1 — fade out current content (120ms).
+      gsap.to(els, {
+        opacity: 0,
+        y: -7,
+        duration: 0.12,
+        ease: "power2.in",
+        onComplete: () => {
+          // Phase 2 — React re-renders with new content while el is invisible.
+          setDisplayActive(i);
+
+          // Phase 3 — fade in new content (next frame, so DOM has settled).
+          requestAnimationFrame(() => {
+            gsap.fromTo(
+              els,
+              { opacity: 0, y: 10 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.38,
+                ease: "power3.out",
+                onComplete: () => {
+                  isAnimating.current = false;
+                },
+              }
+            );
+          });
+        },
+      });
+    },
+    [reduced]
+  );
 
   useEffect(() => {
     if (!rootRef.current) return;
@@ -54,24 +115,25 @@ export function InstitutionalStaking() {
         });
       });
 
-      // Capability tracker — desktop only. Each card reports into view.
       if (reduced) return;
+
+      // Card tracker — fires switchTo when a card crosses viewport centre.
       const cards = gsap.utils.toArray<HTMLElement>("[data-capability]");
       cards.forEach((card, i) => {
         ScrollTrigger.create({
           trigger: card,
-          start: "top 55%",
-          end: "bottom 55%",
-          onEnter: () => setActive(i),
-          onEnterBack: () => setActive(i),
+          start: "top 58%",
+          end: "bottom 42%",
+          onEnter: () => switchTo(i),
+          onEnterBack: () => switchTo(i),
         });
       });
     }, rootRef);
 
     return () => ctx.revert();
-  }, [reduced]);
+  }, [reduced, switchTo]);
 
-  const activeCap = staking.capabilities[active];
+  const activeCap = staking.capabilities[displayActive];
 
   return (
     <section
@@ -96,37 +158,44 @@ export function InstitutionalStaking() {
           {staking.sub}
         </p>
 
-        {/* Scrollytelling grid — sticky headline left, cards right */}
+        {/* Scrollytelling grid */}
         <div className="mt-16 grid grid-cols-1 gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-12">
-          {/* Sticky headline column (desktop). Hidden on mobile — mobile
-              shows each card's own headline inline. */}
+
+          {/* Sticky headline column — desktop only */}
           <aside className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-32">
+
+              {/* Counter — ref'd for GSAP fade */}
               <div
+                ref={counterRef}
                 aria-hidden
                 className="mb-6 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-muted)]"
               >
-                {String(active + 1).padStart(2, "0")} / 05 · {activeCap.title}
+                {String(displayActive + 1).padStart(2, "0")} / 05 ·{" "}
+                {activeCap.title}
               </div>
 
-              {/* Oversized serif headline. Swaps on active change.
-                  The key= forces a remount so the fade replays. */}
+              {/* Headline — GSAP crossfade target. No key= remount. */}
               <blockquote
-                key={`cap-${active}`}
-                className="animate-[fadeSlide_0.45s_ease-out] font-display-editorial text-[2.25rem] font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] xl:text-[2.75rem]"
+                ref={headlineRef}
+                className="font-display-editorial text-[2.25rem] font-light leading-[1.08] tracking-tight text-balance text-[var(--color-text-primary)] xl:text-[2.75rem]"
               >
-                <span className="text-[var(--color-accent)]">“</span>
+                <span className="text-[var(--color-accent)]">"</span>
                 {activeCap.headline}
-                <span className="text-[var(--color-accent)]">”</span>
+                <span className="text-[var(--color-accent)]">"</span>
               </blockquote>
 
-              {/* Progress rail — 5 segments, active segment in brass */}
-              <ol className="mt-10 flex items-center gap-2" aria-hidden>
+              {/* Progress rail */}
+              <ol
+                ref={railRef}
+                className="mt-10 flex items-center gap-2"
+                aria-hidden
+              >
                 {staking.capabilities.map((_, i) => (
                   <li
                     key={i}
                     className={`h-[2px] flex-1 rounded-full transition-colors duration-500 ${
-                      i <= active
+                      i <= displayActive
                         ? "bg-[var(--color-accent)]"
                         : "bg-[var(--color-border-subtle)]"
                     }`}
@@ -136,11 +205,11 @@ export function InstitutionalStaking() {
             </div>
           </aside>
 
-          {/* Capability cards — scroll-linked */}
+          {/* Capability cards */}
           <ol className="lg:col-span-7 lg:space-y-10">
             {staking.capabilities.map((cap, i) => {
               const Icon = icons[i % icons.length];
-              const isActive = i === active;
+              const isActive = i === displayActive;
               return (
                 <li
                   key={cap.title}
@@ -167,11 +236,11 @@ export function InstitutionalStaking() {
                         {String(i + 1).padStart(2, "0")} · {cap.title}
                       </div>
 
-                      {/* Mobile-only inline headline — desktop uses sticky column */}
+                      {/* Mobile-only inline headline */}
                       <h3 className="mt-3 font-display-editorial text-[1.5rem] font-light leading-[1.15] tracking-tight text-[var(--color-text-primary)] lg:hidden">
-                        <span className="text-[var(--color-accent)]">“</span>
+                        <span className="text-[var(--color-accent)]">"</span>
                         {cap.headline}
-                        <span className="text-[var(--color-accent)]">”</span>
+                        <span className="text-[var(--color-accent)]">"</span>
                       </h3>
 
                       <p className="mt-3 text-[15px] leading-[1.7] text-[var(--color-text-secondary)] text-pretty">
@@ -193,14 +262,6 @@ export function InstitutionalStaking() {
           ))}
         </div>
       </Container>
-
-      {/* Keyframe for the headline cross-fade */}
-      <style jsx>{`
-        @keyframes fadeSlide {
-          from { opacity: 0; transform: translateY(8px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </section>
   );
 }
