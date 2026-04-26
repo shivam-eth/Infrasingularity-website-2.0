@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * BlocksTimeline — last N signed blocks, live-ish.
  *
  * Renders a single horizontal strip of 100 cells. Each cell is either
- * signed (brass fill) or missed (dim). New blocks push in from the
+ * signed (violet fill) or missed (dim). New blocks push in from the
  * right every ~12s (Ethereum cadence), old ones shift out on the left.
  *
  * Seeded server-deterministic so hydration is clean. Reduced-motion

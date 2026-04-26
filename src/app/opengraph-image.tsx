@@ -60,7 +60,7 @@ export default async function OpengraphImage() {
                 width: 16,
                 height: 16,
                 borderRadius: 999,
-                background: "#C9A86A",
+                background: "#9B7FE8",
                 display: "flex",
               }}
             />
@@ -98,7 +98,7 @@ export default async function OpengraphImage() {
         >
           <span>Institutional infrastructure</span>
           <span>for every protocol —</span>
-          <span style={{ color: "#C9A86A" }}>operated like it&rsquo;s Tuesday.</span>
+          <span style={{ color: "#9B7FE8" }}>operated like it&rsquo;s Tuesday.</span>
         </div>
 
         {/* Bottom rule — stats */}

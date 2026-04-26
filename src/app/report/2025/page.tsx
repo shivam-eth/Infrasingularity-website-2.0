@@ -80,7 +80,7 @@ export default function ReportPage() {
         {/* ── Cover ───────────────────────────────────────────────────── */}
         <section className="relative mb-20 border-b border-[var(--color-border-subtle)] pb-16 print:mb-12 print:pb-8 print:border-b-[#e2ddd4]">
           {/* Brass rule */}
-          <div className="mb-8 h-[1px] w-16 bg-[var(--color-accent)] print:bg-[#C9A86A]" />
+          <div className="mb-8 h-[1px] w-16 bg-[var(--color-accent)] print:bg-[#9B7FE8]" />
 
           <div className="flex items-start justify-between gap-6">
             <div>
@@ -106,7 +106,7 @@ export default function ReportPage() {
                 { label: "Slashing", value: "0" },
               ].map((s) => (
                 <div key={s.label} className="text-right">
-                  <div className="font-display text-[36px] font-light italic leading-none tracking-[-0.02em] text-[var(--color-accent)] print:text-[#C9A86A]">
+                  <div className="font-display text-[36px] font-light italic leading-none tracking-[-0.02em] text-[var(--color-accent)] print:text-[#9B7FE8]">
                     {s.value}
                   </div>
                   <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-muted)] print:text-[#9A948A]">
@@ -191,7 +191,7 @@ export default function ReportPage() {
                 key={s.label}
                 className="flex flex-col gap-1 bg-[var(--color-card)] p-5 print:bg-white"
               >
-                <div className="font-display text-[32px] font-light italic leading-none tracking-[-0.02em] text-[var(--color-accent)] print:text-[#C9A86A]">
+                <div className="font-display text-[32px] font-light italic leading-none tracking-[-0.02em] text-[var(--color-accent)] print:text-[#9B7FE8]">
                   {s.value}
                 </div>
                 <div className="mt-1 text-[13px] font-medium text-[var(--color-text-primary)] print:text-[#1a1714]">
@@ -321,7 +321,7 @@ export default function ReportPage() {
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-[var(--color-accent)] print:text-[#C9A86A]">
+                <span className="shrink-0 font-mono text-[11px] text-[var(--color-accent)] print:text-[#9B7FE8]">
                   {item.status}
                 </span>
               </div>
@@ -370,7 +370,7 @@ export default function ReportPage() {
                 key={s.label}
                 className="rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/60 p-4 print:border-[#e2ddd4] print:bg-white"
               >
-                <div className="font-display text-[28px] font-light italic leading-none tracking-[-0.02em] text-[var(--color-accent)] print:text-[#C9A86A]">
+                <div className="font-display text-[28px] font-light italic leading-none tracking-[-0.02em] text-[var(--color-accent)] print:text-[#9B7FE8]">
                   {s.value}
                 </div>
                 <div className="mt-2 text-[13px] font-medium text-[var(--color-text-primary)] print:text-[#1a1714]">
@@ -480,13 +480,13 @@ function Section({
   return (
     <section className="mb-16 print:mb-10 print:page-break-inside-avoid">
       <div className="mb-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--color-accent)] print:text-[#C9A86A]">
+        <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--color-accent)] print:text-[#9B7FE8]">
           {eyebrow}
         </p>
         <h2 className="mt-2 font-display text-[28px] font-light italic leading-[1.1] tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-[34px] print:text-[#1a1714] print:text-[28px]">
           {title}
         </h2>
-        <div className="mt-3 h-[1px] w-8 bg-[var(--color-accent)]/40 print:bg-[#C9A86A]" />
+        <div className="mt-3 h-[1px] w-8 bg-[var(--color-accent)]/40 print:bg-[#9B7FE8]" />
       </div>
       {children}
     </section>
@@ -511,7 +511,7 @@ function Th({
 
 function Stat({ children }: { children: React.ReactNode }) {
   return (
-    <span className="text-[var(--color-accent)] print:text-[#C9A86A]">
+    <span className="text-[var(--color-accent)] print:text-[#9B7FE8]">
       {children}
     </span>
   );

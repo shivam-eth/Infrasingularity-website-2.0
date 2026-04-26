@@ -65,7 +65,7 @@ export default function StatusPage() {
               </h2>
               <p className="mt-2 max-w-xl text-[15px] leading-[1.65] text-[var(--color-text-secondary)]">
                 A rolling window of the last 100 blocks on a representative
-                mainnet. Brass cells are blocks our validators signed.
+                mainnet. Violet cells are blocks our validators signed.
                 Alert cells are misses — rare by design.
               </p>
             </div>

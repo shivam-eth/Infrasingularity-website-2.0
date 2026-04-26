@@ -39,9 +39,9 @@ export function RegionMap() {
       >
         <defs>
           <radialGradient id="region-dot" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#C9A86A" stopOpacity="1" />
-            <stop offset="60%" stopColor="#C9A86A" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#C9A86A" stopOpacity="0" />
+            <stop offset="0%" stopColor="#9B7FE8" stopOpacity="1" />
+            <stop offset="60%" stopColor="#9B7FE8" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#9B7FE8" stopOpacity="0" />
           </radialGradient>
           <pattern
             id="engraving"
@@ -77,7 +77,7 @@ export function RegionMap() {
           {regions.map(([x, y], i) => (
             <g key={i}>
               <circle cx={x} cy={y} r="10" fill="url(#region-dot)" />
-              <circle cx={x} cy={y} r="1.6" fill="#C9A86A" />
+              <circle cx={x} cy={y} r="1.6" fill="#9B7FE8" />
             </g>
           ))}
         </g>

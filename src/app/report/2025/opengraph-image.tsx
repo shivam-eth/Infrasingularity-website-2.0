@@ -36,7 +36,7 @@ export default async function OpengraphImage() {
         {/* Top */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "ui-monospace, monospace", fontSize: 14, letterSpacing: "0.22em", textTransform: "uppercase", color: "#6F6A5F", position: "relative" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ width: 14, height: 14, borderRadius: 999, background: "#C9A86A", display: "flex" }} />
+            <div style={{ width: 14, height: 14, borderRadius: 999, background: "#9B7FE8", display: "flex" }} />
             <span style={{ color: "#F4F1EA", fontFamily: "Georgia, serif", textTransform: "none", fontSize: 20 }}>InfraSingularity</span>
           </div>
           <span>Annual Operations Report</span>
@@ -44,7 +44,7 @@ export default async function OpengraphImage() {
 
         {/* Year — oversized */}
         <div style={{ display: "flex", flexDirection: "column", gap: 16, position: "relative" }}>
-          <div style={{ width: 40, height: 1, background: "#C9A86A" }} />
+          <div style={{ width: 40, height: 1, background: "#9B7FE8" }} />
           <div style={{ fontSize: 140, lineHeight: 0.9, fontWeight: 300, letterSpacing: "-0.03em", fontStyle: "italic", color: "#F4F1EA" }}>
             2025
           </div>
@@ -59,7 +59,7 @@ export default async function OpengraphImage() {
             {[["Validators", "1,284"], ["RPC p50", "37ms"], ["Regions", "12"], ["SOC 2", "Type II"]].map(([label, value]) => (
               <div key={label} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                 <span>{label}</span>
-                <span style={{ color: "#C9A86A", fontSize: 22, letterSpacing: 0, fontFamily: "Georgia, serif", textTransform: "none" }}>{value}</span>
+                <span style={{ color: "#9B7FE8", fontSize: 22, letterSpacing: 0, fontFamily: "Georgia, serif", textTransform: "none" }}>{value}</span>
               </div>
             ))}
           </div>

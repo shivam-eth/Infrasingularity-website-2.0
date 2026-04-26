@@ -53,7 +53,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ width: 16, height: 16, borderRadius: 999, background: "#C9A86A", display: "flex" }} />
+            <div style={{ width: 16, height: 16, borderRadius: 999, background: "#9B7FE8", display: "flex" }} />
             <span style={{ color: "#F4F1EA", fontFamily: "Georgia, serif", textTransform: "none", fontSize: 22 }}>
               InfraSingularity
             </span>
