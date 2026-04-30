@@ -124,14 +124,13 @@ export function Hero() {
 
       <Container className="relative z-10">
         {/* Asymmetric 12-col: headline left (lg:8), ops desk right (lg:4).
-            On mobile stacks ops desk ABOVE headline — live data sells
-            harder than marketing copy on small screens. */}
+            On mobile, headline takes priority for clarity (order-1); the
+            OpsDesk falls below it (order-2) and re-anchors on the right
+            column at lg+. */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* OpsDesk — headline takes priority on mobile for clarity;
-              OpsDesk moves to right column on desktop. */}
           <div
             data-hero-ops
-            className="order-2 lg:order-2 lg:col-span-4 lg:col-start-9 lg:mt-20"
+            className="order-2 lg:col-span-4 lg:col-start-9 lg:mt-20"
           >
             <OpsDesk />
           </div>
@@ -149,7 +148,7 @@ export function Hero() {
                   <span
                     key={`a-${i}`}
                     data-hero-core-word
-                    className="mr-[0.22em] inline-block will-change-transform"
+                    className="mr-[0.22em] inline-block will-change-transform last:mr-0"
                   >
                     {w}
                   </span>
@@ -162,7 +161,7 @@ export function Hero() {
                   <span
                     key={`b-${i}`}
                     data-hero-core-word
-                    className="mr-[0.18em] inline-block will-change-transform"
+                    className="mr-[0.18em] inline-block will-change-transform last:mr-0"
                   >
                     {w}
                   </span>
@@ -174,7 +173,7 @@ export function Hero() {
                 Reads as a stamp/credential, not as a tagline. */}
             <div
               data-hero-agentic
-              className="mt-5 inline-flex items-center gap-3 will-change-transform"
+              className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 will-change-transform"
             >
               <span aria-hidden className="h-px w-6 bg-[var(--color-accent)]/60" />
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-accent)] sm:text-[11px]">
