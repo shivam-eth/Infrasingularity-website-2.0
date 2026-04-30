@@ -12,6 +12,19 @@ export const metadata: Metadata = {
   description:
     "50+ mainnet networks we operate validators, nodes, and RPC for — including Canton, Symbiotic, EigenLayer, Aztec, Starknet, Avail, Babylon, and more.",
   alternates: { canonical: "/networks" },
+  openGraph: {
+    title: "Supported Networks — InfraSingularity",
+    description:
+      "50+ mainnet networks including Canton, Symbiotic, EigenLayer, Aztec, Starknet, Avail, Babylon, Ethereum, Solana, and more.",
+    url: "/networks",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Supported Networks — InfraSingularity",
+    description:
+      "50+ mainnet networks: Canton, Symbiotic, EigenLayer, Aztec, Starknet, Avail, Babylon, Ethereum, Solana, and more.",
+  },
 };
 
 const categorized: { category: string; items: string[] }[] = [

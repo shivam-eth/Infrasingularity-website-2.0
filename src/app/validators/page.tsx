@@ -12,6 +12,19 @@ export const metadata: Metadata = {
   description:
     "Validator clusters for L1s, L2s, and AVSs across 50+ mainnet networks. Signer isolation, genesis-set eligibility, zero slashing incidents across every network we've run.",
   alternates: { canonical: "/validators" },
+  openGraph: {
+    title: "Validator Operations — InfraSingularity",
+    description:
+      "99.99% uptime SLA. Zero slashing incidents on record. HSM-backed keys across 50+ mainnet validator clusters for L1s, L2s, and AVSs.",
+    url: "/validators",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Validator Operations — InfraSingularity",
+    description:
+      "99.99% uptime SLA. Zero slashing incidents. Validator clusters for 50+ mainnet networks.",
+  },
 };
 
 export default function ValidatorsPage() {

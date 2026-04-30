@@ -11,6 +11,19 @@ export const metadata: Metadata = {
   description:
     "Talk to the operations team behind validator clusters on 50+ mainnet networks. Partnerships, dedicated infrastructure, or agentic RPC early access.",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Talk to InfraSingularity",
+    description:
+      "Talk to the operations team behind validator clusters on 50+ mainnet networks. Partnerships, dedicated infrastructure, or agentic RPC early access.",
+    url: "/contact",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Talk to InfraSingularity",
+    description:
+      "Partnerships, dedicated infrastructure, or agentic RPC early access — talk to the team.",
+  },
 };
 
 export default function ContactPage() {

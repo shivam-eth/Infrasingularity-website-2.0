@@ -11,6 +11,19 @@ export const metadata: Metadata = {
   description:
     "Programmatic endpoints, metered payments, and agent-to-agent settlement — the Web3 infrastructure layer autonomous agents will transact through.",
   alternates: { canonical: "/agentic" },
+  openGraph: {
+    title: "Agentic Infrastructure — InfraSingularity",
+    description:
+      "One endpoint that accepts intent, resolves pricing, signs under scoped authority, and settles on-chain in a single round trip. Built for autonomous agents.",
+    url: "/agentic",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Agentic Infrastructure — InfraSingularity",
+    description:
+      "One endpoint that accepts intent, resolves pricing, signs under scoped authority, and settles on-chain in a single round trip.",
+  },
 };
 
 export default function AgenticPage() {

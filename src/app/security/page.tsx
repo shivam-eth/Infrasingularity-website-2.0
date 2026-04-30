@@ -13,6 +13,19 @@ export const metadata: Metadata = {
   description:
     "FIPS 140-2 L3 HSMs, slashing insurance, third-party audited operations, and public post-mortems. The security posture institutional risk teams can underwrite.",
   alternates: { canonical: "/security" },
+  openGraph: {
+    title: "Security Posture — InfraSingularity",
+    description:
+      "FIPS 140-2 L3 HSMs, slashing insurance, third-party audited operations, and public post-mortems. The security posture institutional risk teams can underwrite.",
+    url: "/security",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Security Posture — InfraSingularity",
+    description:
+      "FIPS 140-2 L3 HSMs, slashing insurance, third-party audited operations, and public post-mortems.",
+  },
 };
 
 const posture = [

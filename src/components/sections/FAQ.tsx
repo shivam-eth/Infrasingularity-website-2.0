@@ -10,13 +10,9 @@ import { useScrollReveal } from "@/components/motion/useScrollReveal";
 /**
  * FAQ — AEO/GEO optimized accordion.
  *
- * Uses <details>/<summary> semantics for:
- *   - Zero-JS SSR (the questions/answers are in the HTML payload)
- *   - Screen-reader + keyboard native
- *   - LLM crawlers read the full answer even when visually collapsed
- *
- * The FAQPage JSON-LD is emitted by the parent (layout or sibling),
- * not this component, so SEO runs independent of rendering.
+ * Answers remain in the DOM at all times (grid-rows collapse hides them
+ * visually) so LLM crawlers index the full content without JS.
+ * FAQPage JSON-LD is emitted separately for structured-data engines.
  */
 export function FAQ() {
   const rootRef = useRef<HTMLElement>(null);
@@ -98,7 +94,6 @@ export function FAQ() {
                   </dt>
                   <dd
                     id={`faq-a-${i}`}
-                    aria-hidden={!isOpen}
                     className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                       isOpen
                         ? "grid-rows-[1fr] opacity-100"

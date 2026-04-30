@@ -10,6 +10,19 @@ export const metadata: Metadata = {
   description:
     "Operators and engineers wanted — validator operations, protocol engineering, and the infrastructure agents will transact on.",
   alternates: { canonical: "/careers" },
+  openGraph: {
+    title: "Careers — InfraSingularity",
+    description:
+      "A small, focused team building infrastructure for the most demanding Web3 protocols. Operators and engineers welcome.",
+    url: "/careers",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Careers — InfraSingularity",
+    description:
+      "Operators and engineers wanted for validator operations, protocol engineering, and agentic infrastructure.",
+  },
 };
 
 export default function CareersPage() {

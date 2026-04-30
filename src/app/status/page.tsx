@@ -14,6 +14,19 @@ export const metadata: Metadata = {
   description:
     "Real-time validator uptime, signed-block cadence, and regional RPC latency across 50+ mainnet networks operated by InfraSingularity.",
   alternates: { canonical: "/status" },
+  openGraph: {
+    title: "Live Operations Status — InfraSingularity",
+    description:
+      "Real-time validator uptime, signed-block cadence, and regional RPC latency across 50+ mainnet networks. No login required.",
+    url: "/status",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Live Operations Status — InfraSingularity",
+    description:
+      "Real-time validator uptime and RPC latency across 50+ mainnet networks.",
+  },
 };
 
 /**
