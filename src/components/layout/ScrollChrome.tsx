@@ -110,7 +110,7 @@ export function ScrollChrome() {
       {chapter && total > 0 && (
         <div
           aria-hidden
-          className="pointer-events-none fixed bottom-5 left-6 z-40 hidden select-none font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-muted)] mix-blend-difference lg:block"
+          className="pointer-events-none fixed bottom-5 left-6 z-40 hidden select-none font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-muted)] mix-blend-difference sm:block"
         >
           {String(chapter.id).padStart(2, "0")} / {String(total).padStart(2, "0")} ·{" "}
           <span className="text-[var(--color-text-secondary)]">
