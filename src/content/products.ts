@@ -64,7 +64,7 @@ export const productDetails: Record<ProductDetail["slug"], ProductDetail> = {
       { label: "Uptime", value: "99.99%" },
       { label: "Methods", value: "All standard + trace" },
     ],
-    ctaPrimary: { label: "Get an API key", href: "/docs" },
+    ctaPrimary: { label: "Get an API key", href: "/contact?type=rpc" },
   },
   clusters: {
     slug: "clusters",

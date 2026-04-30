@@ -45,7 +45,7 @@ export default function StatusPage() {
         <PageHeader
           eyebrow="Live · Public"
           title="The operations desk, open to the public."
-          sub="Real-time validator uptime, signed-block cadence, and regional RPC latency. Seeded from production telemetry, refreshed continuously. No login, no NDA."
+          sub="Real-time validator uptime, signed-block cadence, and regional RPC latency. Seeded from production telemetry, refreshed continuously. No login required."
         />
 
         <section id="status-summary" className="pb-12 md:pb-16">
@@ -119,7 +119,7 @@ export default function StatusPage() {
               measured every 60 seconds from synthetic clients in each
               region against our production endpoints. Anomalies &gt; 3σ
               from baseline open an incident and are surfaced in the FAQ.
-              Raw data is available to counterparties under NDA.
+              Raw data is available to counterparties on request.
             </div>
           </Container>
         </section>

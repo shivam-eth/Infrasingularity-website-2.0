@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { StickyContact } from "@/components/layout/StickyContact";
@@ -32,7 +31,7 @@ const posture = [
   {
     label: "Audit & compliance",
     items: [
-      "Security brief — available under NDA",
+      "Security brief — available on request",
       "Penetration tests — annual, with remediation tracked publicly",
       "Access reviews — quarterly, with documented approvers",
     ],
@@ -61,13 +60,6 @@ const posture = [
       "Customer-facing runbooks for all recoverable incident classes",
     ],
   },
-];
-
-const policies = [
-  { title: "Security brief (PDF)", sub: "Full posture document — available under NDA", href: "/contact?type=security-brief" },
-  { title: "Responsible disclosure", sub: "product@infrasingularity.com · PGP key on request", href: "mailto:product@infrasingularity.com" },
-  { title: "Status page", sub: "Raw metrics, not averages", href: "https://status.infrasingularity.com" },
-  { title: "Post-mortems", sub: "Every sev-1, published with root cause", href: "/contact?type=post-mortems" },
 ];
 
 export default function SecurityPage() {
@@ -111,39 +103,6 @@ export default function SecurityPage() {
                     ))}
                   </ul>
                 </div>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {/* Policies / artifacts */}
-        <section className="relative py-20 md:py-24">
-          <Container>
-            <h2 className="max-w-2xl font-display text-3xl font-medium tracking-tight sm:text-4xl">
-              Artifacts and policies
-            </h2>
-            <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {policies.map((p) => (
-                <Link
-                  key={p.title}
-                  href={p.href}
-                  className="group flex items-center justify-between rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 p-5 transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-elevated)]"
-                >
-                  <div>
-                    <div className="font-display text-base font-medium tracking-tight text-[var(--color-text-primary)]">
-                      {p.title}
-                    </div>
-                    <div className="mt-1 text-xs text-[var(--color-text-muted)]">
-                      {p.sub}
-                    </div>
-                  </div>
-                  <span
-                    aria-hidden
-                    className="text-[var(--color-text-muted)] transition-all group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]"
-                  >
-                    →
-                  </span>
-                </Link>
               ))}
             </div>
           </Container>

@@ -142,8 +142,8 @@ export function Hero() {
               <Eyebrow>{hero.eyebrow}</Eyebrow>
             </div>
 
-            <h1 className="mt-6 font-display-editorial text-[2.5rem] font-light leading-[0.98] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
-              {/* Beat 1 — core */}
+            <h1 className="mt-6 font-display-editorial text-[2.25rem] font-light leading-[1.02] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
+              {/* Beat 1 — core (dominant) */}
               <span className="block">
                 {coreWords.map((w, i) => (
                   <span
@@ -156,27 +156,31 @@ export function Hero() {
                 ))}
               </span>
 
-              {/* Beat 2 — core continuation */}
-              <span className="block text-[var(--color-text-secondary)]">
+              {/* Beat 2 — kicker / qualifier (demoted, ~40% scale) */}
+              <span className="mt-3 block text-[1.25rem] font-light leading-snug tracking-normal text-[var(--color-text-secondary)] sm:text-[1.5rem] lg:text-[1.875rem]">
                 {coreBWords.map((w, i) => (
                   <span
                     key={`b-${i}`}
                     data-hero-core-word
-                    className="mr-[0.22em] inline-block will-change-transform"
+                    className="mr-[0.18em] inline-block will-change-transform"
                   >
                     {w}
                   </span>
                 ))}
               </span>
+            </h1>
 
-              {/* Beat 3 — agentic close, the quotable line */}
-              <span
-                data-hero-agentic
-                className="mt-1 block italic text-[var(--color-accent)] will-change-transform"
-              >
+            {/* Beat 3 — trust mark. Mono caps + tracked letters + accent.
+                Reads as a stamp/credential, not as a tagline. */}
+            <div
+              data-hero-agentic
+              className="mt-5 inline-flex items-center gap-3 will-change-transform"
+            >
+              <span aria-hidden className="h-px w-6 bg-[var(--color-accent)]/60" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-accent)] sm:text-[11px]">
                 {hero.headline.agentic}
               </span>
-            </h1>
+            </div>
 
             <p
               data-hero-sub

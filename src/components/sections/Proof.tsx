@@ -100,23 +100,10 @@ export function Proof() {
 
           {/* Footer row — density note */}
           <div className="border-t border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/40 px-5 py-3 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-            {proof.rows.length} of 50+ networks shown · full list under NDA
+            {proof.rows.length} of 50+ networks shown · full list available on request
             <span className="ml-2 text-[var(--color-text-muted)]/60 md:hidden">· swipe →</span>
           </div>
         </div>
-
-        {/* Pull quote */}
-        <figure
-          data-reveal
-          className="mx-auto mt-16 max-w-3xl border-l-2 border-[var(--color-accent)]/50 pl-6"
-        >
-          <blockquote className="font-display text-xl leading-snug tracking-tight text-[var(--color-text-primary)] sm:text-2xl">
-            &ldquo;{proof.quote.body}&rdquo;
-          </blockquote>
-          <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-            — {proof.quote.name} · {proof.quote.role}
-          </figcaption>
-        </figure>
       </Container>
     </section>
   );

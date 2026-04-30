@@ -2,9 +2,9 @@ export const hero = {
   eyebrow: "The Operations Desk",
   headline: {
     // Three beats. Rhythm matters.
-    core: "Validators, RPC, and agentic rails",
-    coreB: "for serious operators —",
-    agentic: "zero slashing. zero downtime. proven.",
+    core: "Validators, RPC, and agentic rails.",
+    coreB: "Built for serious operators.",
+    agentic: "Zero slashing · Zero downtime · Proven",
   },
   sub: "We run non-custodial validators, multi-region RPC, and agentic primitives for protocols, funds, and builders who can't afford a missed slot. You keep the keys. We keep the lights on.",
   primaryCta: { label: "Talk to us", href: "/contact" },
@@ -13,7 +13,7 @@ export const hero = {
   metrics: [
     { label: "Validator uptime", sub: "Rolling 365 days", value: "99.99%", live: true },
     { label: "Networks online", sub: "PoS mainnets", value: "50+" },
-    { label: "Blocks signed (24h)", sub: "Across all validators", value: "184,312", live: true },
+    { label: "24/7 Monitoring", sub: "Always-on operations desk", value: "24/7", live: true },
     { label: "Slashing events", sub: "Since inception", value: "0" },
   ],
   // Live telemetry strings — displayed in OpsDesk panel.
@@ -23,7 +23,7 @@ export const hero = {
     heading: "LIVE · OPS DESK",
     rows: [
       { label: "Networks online",       value: "52 / 52",        tone: "live" as const },
-      { label: "Validators signing",    value: "1,284",          tone: "ink" as const },
+      { label: "Regions online",        value: "12 / 12",        tone: "ink" as const },
       { label: "RPC p50 (global)",      value: "37 ms",          tone: "ink" as const },
       { label: "Incidents (90d)",       value: "0",              tone: "ink" as const },
     ],
@@ -35,7 +35,7 @@ export const hero = {
 export const protocolOps = {
   eyebrow: "Primary Product",
   title: "Validator operations for networks and institutions.",
-  sub: "We run validators on behalf of L1s, L2s, and AVS operators — helping protocols decentralize without sacrificing uptime, signer security, or attestation performance. Genesis-set eligible across every major protocol family.",
+  sub: "We run validators on behalf of L1s, L2s, and AVS operators — helping protocols decentralize without sacrificing uptime, signer security, or attestation performance. Genesis set operator across major networks.",
   capabilities: [
     {
       headline: "We ship before mainnet does.",
@@ -55,7 +55,7 @@ export const protocolOps = {
     {
       headline: "A public dashboard. Not a quarterly PDF.",
       title: "Audit-ready reporting",
-      body: "Uptime, rewards, attestation rates, missed blocks — exposed live. Third-party audited infrastructure; security brief available under NDA.",
+      body: "Uptime, rewards, attestation rates, missed blocks — exposed live. Third-party audited infrastructure; security brief available on request.",
     },
     {
       headline: "Keys stay in the HSM. Always.",
@@ -221,7 +221,7 @@ export const faq = {
     },
     {
       q: "What networks do you operate validators on?",
-      a: "We operate validators across 50+ mainnets, including Ethereum, Solana, Base, Avalanche, Celestia, EigenLayer, Canton, and most major L1s, L2s, and AVSs. A partial public list is maintained in the Proof section; the full list is available under NDA.",
+      a: "We operate validators across 50+ mainnets, including Ethereum, Solana, Avalanche, Celestia, EigenLayer, Canton, and most major L1s, L2s, and AVSs. A partial public list is maintained in the Proof section; the full list is available on request.",
     },
     {
       q: "What is your uptime and slashing record?",
@@ -253,25 +253,6 @@ export const finalCta = {
     { label: "Talk to the operations team", href: "/contact", variant: "primary" as const },
     { label: "See live status", href: "/status", variant: "secondary" as const },
   ],
-};
-
-type TrustMetric = {
-  label: string;
-  value: number;
-  suffix?: string;
-  prefix?: string;
-  decimals?: number;
-};
-
-export const trust: { eyebrow: string; metrics: TrustMetric[]; footnote?: string } = {
-  eyebrow: "Last 90 days · live",
-  metrics: [
-    { label: "Validator uptime", value: 99.99, suffix: "%", decimals: 2 },
-    { label: "RPC response · p50", value: 37, suffix: "ms" },
-    { label: "Slashing events", value: 0, suffix: "" },
-  ],
-  footnote:
-    "Aggregated across all mainnet clusters operated by InfraSingularity. Raw metrics published at status.infrasingularity.com. Independently audited Q4 2025.",
 };
 
 export type PartnerBadge = {
@@ -306,7 +287,7 @@ export const security = {
   blocks: [
     {
       label: "Audit & compliance",
-      body: "Third-party audited operations covering change management and key custody. Security brief available under NDA.",
+      body: "Third-party audited operations covering change management and key custody. Security brief available on request.",
     },
     {
       label: "HSM-backed keys",
@@ -338,7 +319,6 @@ export const proof: {
   title: string;
   sub: string;
   rows: ProofRow[];
-  quote: { body: string; name: string; role: string };
 } = {
   eyebrow: "Proof",
   title: "Operated for the protocols building Web3.",
@@ -357,9 +337,4 @@ export const proof: {
     { network: "Symbiotic",   category: "AVS",    validator: true,  node: true,  rpc: false, cluster: false },
     { network: "Canton",      category: "L1",     validator: true,  node: true,  rpc: true,  cluster: true  },
   ],
-  quote: {
-    body: "Their operations posture reads like our own internal runbook. On incidents, a protocol engineer picks up the phone — which is not how the rest of the market works.",
-    name: "Head of Infrastructure",
-    role: "Foundation partner (name under NDA)",
-  },
 };

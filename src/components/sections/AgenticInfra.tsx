@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -73,14 +72,23 @@ export function AgenticInfra() {
               software that transacts on its own.
             </p>
           </div>
-          <Link
-            data-reveal
-            href="/agentic"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-primary)] transition-all hover:gap-2.5"
-          >
-            View agentic product
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          <div data-reveal className="group relative inline-flex">
+            <button
+              type="button"
+              aria-disabled="true"
+              title="Launching soon"
+              className="inline-flex cursor-not-allowed items-center gap-1.5 text-sm font-medium text-[var(--color-text-secondary)] opacity-70 transition-all"
+            >
+              View agentic product
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-card)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-secondary)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100"
+            >
+              Launching soon
+            </span>
+          </div>
         </div>
 
         {/* 3-up product strip */}

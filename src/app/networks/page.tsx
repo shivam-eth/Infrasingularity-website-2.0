@@ -158,7 +158,7 @@ export default function NetworksPage() {
             <p className="text-sm text-[var(--color-text-secondary)]">
               Showing {total} of 52+ networks we operate.{" "}
               <span className="text-[var(--color-text-muted)]">
-                Full list and per-network SLA data available to counterparties under NDA.
+                Full list and per-network SLA data available to counterparties on request.
               </span>
             </p>
             <a

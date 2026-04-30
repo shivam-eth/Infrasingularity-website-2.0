@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -57,16 +58,16 @@ export function Navbar() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex min-h-[44px] shrink-0 items-center gap-2"
+          className="flex min-h-[44px] shrink-0 items-center"
         >
-          <div className="relative h-6 w-6">
-            <div className="absolute inset-0 rounded-full bg-[var(--color-accent)]/20" />
-            <div className="absolute inset-[3px] rounded-full bg-[var(--color-accent)]/80" />
-            <div className="absolute inset-[6px] rounded-full bg-canvas" />
-          </div>
-          <span className="font-display text-[15px] font-medium tracking-tight">
-            InfraSingularity
-          </span>
+          <Image
+            src="/is-logo.png"
+            alt="InfraSingularity"
+            width={160}
+            height={38}
+            priority
+            className="h-[38px] w-auto"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
