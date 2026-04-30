@@ -25,6 +25,7 @@ import { useReducedMotion } from "@/components/motion/useReducedMotion";
  */
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -73,6 +74,17 @@ export function Hero() {
     return () => ctx.revert();
   }, [reduced]);
 
+  useEffect(() => {
+    if (reduced) return;
+    const el = mapRef.current;
+    if (!el) return;
+    const onScroll = () => {
+      el.style.transform = `translateY(${window.scrollY * 0.12}px)`;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [reduced]);
+
   // Split core/coreB into words for staggered reveal.
   const coreWords = hero.headline.core.split(" ");
   const coreBWords = hero.headline.coreB.split(" ");
@@ -84,7 +96,9 @@ export function Hero() {
       className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-24 pb-20 sm:pb-28"
     >
       <GridBackground />
-      <RegionMap />
+      <div ref={mapRef} className="pointer-events-none absolute inset-0 will-change-transform">
+        <RegionMap />
+      </div>
 
       {/* Dotted surface — interactive canvas dot grid.
           z-[0] so it sits above the -z-10 grid/map layers but

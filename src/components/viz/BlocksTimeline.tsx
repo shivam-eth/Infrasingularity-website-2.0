@@ -30,28 +30,39 @@ export function BlocksTimeline() {
   const [blocks, setBlocks] = useState<boolean[]>(() => seedBlocks(CELLS));
   const [height, setHeight] = useState<number | null>(null);
   const raf = useRef<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Seed starting block height. Ethereum-ish.
     setHeight(20_142_873);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
-    let id: number | undefined;
     const tick = () => {
       setBlocks((prev) => {
         const next = prev.slice(1);
-        // 0.07% miss rate — extremely rare.
         next.push(Math.random() > 0.0007);
         return next;
       });
       setHeight((h) => (h === null ? h : h + 1));
     };
-    // Every 12 seconds.
-    id = window.setInterval(tick, 12_000) as unknown as number;
+
+    let id: number | undefined;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          id = window.setInterval(tick, 12_000) as unknown as number;
+        } else {
+          if (id !== undefined) { window.clearInterval(id); id = undefined; }
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (containerRef.current) obs.observe(containerRef.current);
+
     return () => {
-      if (id) window.clearInterval(id);
+      obs.disconnect();
+      if (id !== undefined) window.clearInterval(id);
       if (raf.current) cancelAnimationFrame(raf.current);
     };
   }, []);
@@ -59,7 +70,7 @@ export function BlocksTimeline() {
   const signedCount = blocks.filter(Boolean).length;
 
   return (
-    <div className="rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/60 p-5">
+    <div ref={containerRef} className="rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/60 p-5">
       <div className="flex items-baseline justify-between">
         <div className="flex items-center gap-2">
           <span className="live-dot" aria-hidden />

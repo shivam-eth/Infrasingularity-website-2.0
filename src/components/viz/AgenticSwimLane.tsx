@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play, Pause, ChevronLeft, ChevronRight } from "lucide-react";
 
 type ActorKey = "agent" | "rpc" | "pay" | "chain";
@@ -128,9 +128,22 @@ export function AgenticSwimLane() {
   const [active,  setActive]  = useState(0);
   const [playing, setPlaying] = useState(true);
   const [played,  setPlayed]  = useState<Set<number>>(new Set([0]));
+  const [visible, setVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!playing) return;
+    const el = containerRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !visible) return;
     const id = setInterval(() => {
       setActive((a) => {
         const next = (a + 1) % STEPS.length;
@@ -139,7 +152,7 @@ export function AgenticSwimLane() {
       });
     }, 2600);
     return () => clearInterval(id);
-  }, [playing]);
+  }, [playing, visible]);
 
   const go = (i: number) => {
     setActive(i);
@@ -149,7 +162,7 @@ export function AgenticSwimLane() {
   const step = STEPS[active];
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]">
+    <div ref={containerRef} className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]">
 
       {/* ── Header ── */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-card)] px-4 py-3 sm:px-6 sm:py-4">
