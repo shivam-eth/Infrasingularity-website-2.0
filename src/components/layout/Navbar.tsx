@@ -136,7 +136,7 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
-          <div className="mt-3 flex flex-col gap-2">
+          <div className="mt-3">
             <Button
               href="/contact"
               variant="primary"
@@ -144,14 +144,6 @@ export function Navbar() {
               icon={false}
             >
               Talk to us
-            </Button>
-            <Button
-              href="/contact"
-              variant="secondary"
-              className="w-full justify-center"
-              icon={false}
-            >
-              Contact
             </Button>
           </div>
         </nav>

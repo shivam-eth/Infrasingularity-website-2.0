@@ -94,6 +94,9 @@ export function LatencyMap() {
           </tbody>
         </table>
       </div>
+      <div className="border-t border-[var(--color-border-subtle)] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)] sm:hidden">
+        swipe to see all →
+      </div>
     </div>
   );
 }

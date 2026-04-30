@@ -152,7 +152,7 @@ export function AgenticSwimLane() {
     <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]">
 
       {/* ── Header ── */}
-      <div className="flex items-center justify-between border-b border-[var(--color-border-subtle)] bg-[var(--color-card)] px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-card)] px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex items-center gap-3">
           <span className="live-dot" aria-hidden />
           <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-secondary)]">
@@ -193,9 +193,10 @@ export function AgenticSwimLane() {
       </div>
 
       {/* ── Progress rail ── */}
+      <div className="overflow-x-auto">
       <div
         className="grid border-b border-[var(--color-border-subtle)]"
-        style={{ gridTemplateColumns: `repeat(${STEPS.length}, 1fr)` }}
+        style={{ gridTemplateColumns: `repeat(${STEPS.length}, minmax(100px, 1fr))` }}
       >
         {STEPS.map((s, i) => {
           const isActive = i === active;
@@ -250,9 +251,10 @@ export function AgenticSwimLane() {
           );
         })}
       </div>
+      </div>
 
       {/* ── Main: diagram + inspector ── */}
-      <div className="grid" style={{ gridTemplateColumns: "1.55fr 1fr" }}>
+      <div className="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr]">
         <SequenceDiagram step={step} active={active} />
         <Inspector step={step} active={active} />
       </div>

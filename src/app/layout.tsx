@@ -44,6 +44,12 @@ const SITE_URL =
 // Preview deployments should not be indexed by search engines.
 const IS_PRODUCTION_DEPLOY = process.env.VERCEL_ENV === "production" || !process.env.VERCEL_ENV;
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0A0A0A",
+};
+
 export const metadata: Metadata = {
   title: {
     default: "InfraSingularity — Validator Operations for Web3 Protocols",
@@ -94,7 +100,17 @@ const structuredDataJsonLd = {
       logo: `${SITE_URL}/icon`,
       description:
         "Institutional validator operations, low-latency RPC, and agent-native infrastructure for 50+ mainnet Web3 networks.",
-      sameAs: [] as string[],
+      sameAs: [
+        "https://www.linkedin.com/company/infrasingularity",
+        "https://twitter.com/infrasingularity",
+        "https://github.com/infrasingularity",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: "product@infrasingularity.com",
+        contactType: "customer support",
+        availableLanguage: "English",
+      },
     },
     {
       "@type": "WebSite",
@@ -103,6 +119,11 @@ const structuredDataJsonLd = {
       name: "InfraSingularity",
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en-US",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
     },
     {
       "@type": "Service",
@@ -136,6 +157,17 @@ const structuredDataJsonLd = {
       description:
         "Intent-based RPC endpoint for autonomous agents. Accepts a single intent, resolves pricing, signs under scoped authority, and settles on-chain — in one round trip. Private beta.",
       url: `${SITE_URL}/agentic`,
+    },
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}/#service-naas`,
+      name: "Node-as-a-Service",
+      serviceType: "Blockchain Node Infrastructure",
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "Global",
+      description:
+        "Full nodes, archive nodes, and indexers across 50+ networks. Pay-as-you-go pricing with SLA-backed uptime, webhooks, WebSocket subscriptions, and archive support.",
+      url: `${SITE_URL}/infrastructure/node-as-a-service`,
     },
   ],
 };

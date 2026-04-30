@@ -18,17 +18,19 @@ export function SmoothScroll({ children }: { children?: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Honour the OS-level reduced-motion preference.
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    // Honour OS-level reduced-motion preference.
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
+
+    // On touch devices, iOS momentum scroll is native and fights Lenis.
+    // Disable Lenis on touch so scroll feels native and fluid on mobile.
+    const isTouch = navigator.maxTouchPoints > 0;
+    if (isTouch) return;
 
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
       infinite: false,
     });
 

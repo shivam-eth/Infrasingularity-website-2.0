@@ -109,17 +109,17 @@ export function Hero() {
             On mobile stacks ops desk ABOVE headline — live data sells
             harder than marketing copy on small screens. */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* OpsDesk — rendered first in DOM on mobile (order-1),
-              moved to right column on desktop (lg:order-2). */}
+          {/* OpsDesk — headline takes priority on mobile for clarity;
+              OpsDesk moves to right column on desktop. */}
           <div
             data-hero-ops
-            className="order-1 lg:order-2 lg:col-span-4 lg:col-start-9 lg:mt-20"
+            className="order-2 lg:order-2 lg:col-span-4 lg:col-start-9 lg:mt-20"
           >
             <OpsDesk />
           </div>
 
-          {/* Editorial headline column */}
-          <div className="order-2 lg:order-1 lg:col-span-8">
+          {/* Editorial headline column — first on all screen sizes */}
+          <div className="order-1 lg:order-1 lg:col-span-8">
             <div data-hero-eyebrow>
               <Eyebrow>{hero.eyebrow}</Eyebrow>
             </div>

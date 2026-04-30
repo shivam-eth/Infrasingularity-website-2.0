@@ -1,0 +1,49 @@
+# InfraSingularity
+
+InfraSingularity operates institutional-grade blockchain infrastructure for protocols, funds, and builders who cannot afford missed slots or downtime.
+
+## What we do
+
+- **Validator Infrastructure** — Non-custodial validator operations across 50+ mainnet networks. 99.99% uptime SLA, zero slashing incidents on record, HSM-backed key custody (FIPS 140-2 Level 3), multi-region clusters with automatic failover.
+- **Node-as-a-Service** — Full nodes, archive nodes, and indexers across 50+ networks. Pay-as-you-go with SLA-backed uptime, webhooks, and WebSocket support.
+- **RPC Infrastructure** — Low-latency RPC with ~37ms median global p50. Dedicated and shared tiers, geo-routed from 12 regions across 3 continents, WebSocket and HTTP.
+- **Dedicated Clusters** — Isolated, multi-region clusters for teams with capacity or compliance requirements. Auto-scaling, private networking.
+- **Agentic RPC (private beta)** — Intent-based endpoint for autonomous agents. Accepts intent, resolves pricing, signs under scoped authority, settles on-chain in a single round trip.
+
+## Key facts
+
+- 50+ mainnet networks operated continuously
+- 99.99% validator uptime (trailing 365-day average)
+- 0 slashing incidents (all networks, all time)
+- 1,284 active validators
+- 37ms RPC median p50 globally
+- 12 RPC regions across 3 continents
+- 24/7 human on-call (no automated-only tier)
+- Third-party security audited (Q4 2025)
+
+## Networks operated (partial list)
+
+Ethereum, Solana, Base, Arbitrum, Optimism, Polygon, Avalanche, Cosmos Hub, Celestia, EigenLayer, Symbiotic, Canton, Starknet, Aztec, Babylon, Avail.
+
+## Partners
+
+- Circle Alliance Partner (USDC settlement, cross-chain rails)
+- Canton Network NaaS Partner (official node-as-a-service operator)
+
+## Security posture
+
+- FIPS 140-2 Level 3 HSMs across three geographies
+- Scoped signing policies per protocol, per action, rate-limited
+- Slash-protection journal replicated before any signer rotation
+- 24/7 on-call with named protocol engineers per network
+- Public post-mortems on every Sev-1 in operating history
+- Annual penetration tests with public remediation tracking
+- Security brief available under NDA
+
+## Contact
+
+- Website: https://infrasingularity.com
+- Contact: https://infrasingularity.com/contact
+- Email: product@infrasingularity.com
+- Live status: https://status.infrasingularity.com
+- Security: https://infrasingularity.com/security
