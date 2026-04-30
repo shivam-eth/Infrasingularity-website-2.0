@@ -139,7 +139,7 @@ export function InstitutionalStaking() {
     <section
       ref={rootRef}
       id="protocol-validators"
-      className="relative py-28 md:py-36"
+      className="relative pt-16 pb-20 md:pt-20 md:pb-24"
     >
       <Container>
         <div data-reveal>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { SectionMarker } from "@/components/ui/SectionMarker";
 import { faq } from "@/content/copy";
@@ -29,14 +29,14 @@ export function FAQ() {
       ref={rootRef}
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative py-28 md:py-36"
+      className="relative py-20 md:py-24"
     >
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Heading column */}
           <div className="lg:col-span-5">
             <div data-reveal>
-              <SectionMarker number="07" label={faq.eyebrow} tone="accent" />
+              <SectionMarker number="08" label={faq.eyebrow} tone="accent" />
             </div>
             <h2
               id="faq-heading"
@@ -66,36 +66,50 @@ export function FAQ() {
             {faq.items.map((item, i) => {
               const isOpen = open === i;
               return (
-                <div key={item.q} data-reveal className="py-5">
+                <div key={item.q} data-reveal>
                   <dt>
                     <button
                       type="button"
                       onClick={() => setOpen(isOpen ? null : i)}
                       aria-expanded={isOpen}
                       aria-controls={`faq-a-${i}`}
-                      className="group flex w-full items-start justify-between gap-6 text-left"
+                      className="group flex w-full items-start justify-between gap-6 py-5 text-left transition-colors hover:text-[var(--color-text-primary)]"
                     >
-                      <span className="font-display-editorial text-[1.25rem] font-light leading-snug tracking-tight text-[var(--color-text-primary)] sm:text-[1.375rem]">
+                      <span
+                        className={`font-display-editorial text-[1.25rem] font-light leading-snug tracking-tight transition-colors sm:text-[1.375rem] ${
+                          isOpen
+                            ? "text-[var(--color-text-primary)]"
+                            : "text-[var(--color-text-primary)]/90 group-hover:text-[var(--color-text-primary)]"
+                        }`}
+                      >
                         {item.q}
                       </span>
                       <span
                         aria-hidden
-                        className="mt-1 flex h-7 w-7 flex-none items-center justify-center rounded-full border border-[var(--color-border-subtle)] text-[var(--color-text-muted)] transition-colors group-hover:border-[var(--color-accent)]/40 group-hover:text-[var(--color-accent)]"
+                        className={`mt-1 flex h-7 w-7 flex-none items-center justify-center rounded-full border text-[var(--color-text-muted)] transition-all duration-300 ease-out group-hover:border-[var(--color-accent)]/40 group-hover:text-[var(--color-accent)] ${
+                          isOpen
+                            ? "rotate-45 border-[var(--color-accent)]/50 text-[var(--color-accent)]"
+                            : "border-[var(--color-border-subtle)]"
+                        }`}
                       >
-                        {isOpen ? (
-                          <Minus className="h-3.5 w-3.5" />
-                        ) : (
-                          <Plus className="h-3.5 w-3.5" />
-                        )}
+                        <Plus className="h-3.5 w-3.5" />
                       </span>
                     </button>
                   </dt>
                   <dd
                     id={`faq-a-${i}`}
-                    hidden={!isOpen}
-                    className="mt-3 max-w-prose text-[15px] leading-[1.7] text-[var(--color-text-secondary)] text-pretty"
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
                   >
-                    {item.a}
+                    <div className="overflow-hidden">
+                      <p className="max-w-prose pb-5 text-[15px] leading-[1.7] text-[var(--color-text-secondary)] text-pretty">
+                        {item.a}
+                      </p>
+                    </div>
                   </dd>
                 </div>
               );

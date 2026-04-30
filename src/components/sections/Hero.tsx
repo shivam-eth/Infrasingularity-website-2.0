@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GridBackground } from "@/components/viz/GridBackground";
 import { RegionMap } from "@/components/viz/RegionMap";
+import { DottedSurface } from "@/components/viz/DottedSurface";
 import { OpsDesk } from "@/components/viz/OpsDesk";
 import { hero } from "@/content/copy";
-import { heroPartners } from "@/content/networks";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 
 /**
@@ -34,7 +34,7 @@ export function Hero() {
       if (reduced) return;
 
       gsap.set(
-        "[data-hero-agentic],[data-hero-sub],[data-hero-ctas],[data-hero-partners],[data-hero-ops]",
+        "[data-hero-agentic],[data-hero-sub],[data-hero-ctas],[data-hero-ops]",
         { autoAlpha: 0, y: 10 }
       );
       gsap.set("[data-hero-agentic]", { y: 14 });
@@ -67,11 +67,7 @@ export function Hero() {
           { autoAlpha: 1, y: 0, duration: 0.5 },
           "-=0.4"
         )
-        .to(
-          "[data-hero-partners]",
-          { autoAlpha: 1, y: 0, duration: 0.5 },
-          "-=0.35"
-        );
+;
     }, rootRef);
 
     return () => ctx.revert();
@@ -85,10 +81,17 @@ export function Hero() {
     <section
       ref={rootRef}
       id="hero"
-      className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-24"
+      className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-24 pb-20 sm:pb-28"
     >
       <GridBackground />
       <RegionMap />
+
+      {/* Dotted surface — interactive canvas dot grid.
+          z-[0] so it sits above the -z-10 grid/map layers but
+          well below the z-[1] readability scrim and z-10 content. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[0]">
+        <DottedSurface />
+      </div>
 
       {/* Readability scrim — soft dark vignette so text reads cleanly
           over the engraved map. */}
@@ -175,26 +178,44 @@ export function Hero() {
                 {hero.secondaryCta.label}
               </Button>
             </div>
+
+            {/* Metrics strip — 4 live KPIs anchoring hero credibility */}
+            <div
+              data-hero-ctas
+              className="mt-10 grid grid-cols-2 overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] sm:grid-cols-4"
+            >
+              {hero.metrics.map((m, i) => (
+                <div
+                  key={m.label}
+                  className={[
+                    "flex flex-col gap-2 bg-[var(--color-card)]/70 px-5 py-5 backdrop-blur-sm",
+                    "border-[var(--color-border-subtle)]",
+                    i % 2 !== 0 ? "border-l" : "",
+                    i >= 2 ? "border-t" : "",
+                    "sm:border-t-0",
+                    i > 0 ? "sm:border-l" : "",
+                  ].join(" ")}
+                >
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display tabular-nums text-[1.55rem] font-medium leading-none tracking-tight text-[var(--color-text-primary)]">
+                      {m.value}
+                    </span>
+                    {m.live && (
+                      <span className="live-dot flex-none" aria-label="live" />
+                    )}
+                  </div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-text-secondary)]">
+                    {m.label}
+                  </div>
+                  <div className="text-[11px] leading-snug text-[var(--color-text-muted)]">
+                    {m.sub}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Partners row — full width, editorial */}
-        <div
-          data-hero-partners
-          className="mt-16 flex flex-col items-start gap-3 border-t border-[var(--color-border-subtle)] pt-6 sm:mt-20"
-        >
-          <Eyebrow className="opacity-70">Trusted partners</Eyebrow>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
-            {heroPartners.map((p) => (
-              <span
-                key={p.name}
-                className="font-display text-[15px] tracking-tight text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text-primary)]"
-              >
-                {p.name}
-              </span>
-            ))}
-          </div>
-        </div>
       </Container>
 
       {/* Bottom hairline */}

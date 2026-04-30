@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Building2, Boxes, Code2 } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { SectionMarker } from "@/components/ui/SectionMarker";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { builtFor } from "@/content/copy";
@@ -21,9 +22,12 @@ export function BuiltFor() {
       className="relative py-20 md:py-24"
     >
       <Container>
+        <div data-reveal className="flex justify-center">
+          <SectionMarker number="05" label="Built For" tone="accent" />
+        </div>
         <h2
           data-reveal
-          className="mx-auto max-w-3xl text-center font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-5xl"
+          className="mx-auto mt-6 max-w-3xl text-center font-display-editorial text-4xl font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-5xl"
         >
           {builtFor.title}
         </h2>

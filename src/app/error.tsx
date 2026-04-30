@@ -21,7 +21,7 @@ export default function Error({
       className="flex min-h-screen flex-col items-center justify-center px-6 text-center"
     >
       <div className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--color-accent)]">
-        § Error
+        Error
       </div>
       <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">
         Something broke on our side.

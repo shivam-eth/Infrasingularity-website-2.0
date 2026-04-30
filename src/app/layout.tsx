@@ -112,7 +112,7 @@ const structuredDataJsonLd = {
       provider: { "@id": `${SITE_URL}/#organization` },
       areaServed: "Global",
       description:
-        "Institutional validator infrastructure across 50+ mainnets with a 99.99% uptime SLA and zero slashing incidents on record. HSM-backed key custody, multi-region clusters, SOC 2 Type II audited.",
+        "Institutional validator infrastructure across 50+ mainnets with a 99.99% uptime SLA and zero slashing incidents on record. HSM-backed key custody, multi-region clusters, third-party audited.",
       url: `${SITE_URL}/infrastructure/validator`,
     },
     {

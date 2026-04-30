@@ -46,7 +46,7 @@ const ACTIONS: Action[] = [
   { id: "infrastructure",label: "Infrastructure",               kind: "navigate", href: "/infrastructure",      icon: Cpu,        keywords: "rpc nodes clusters" },
   { id: "agentic",       label: "Agentic Infrastructure",       kind: "navigate", href: "/agentic",             icon: Rocket,     keywords: "agents intent round trip" },
   { id: "status",        label: "Live Status",                  hint: "Live",    kind: "navigate", href: "/status",              icon: Radio,      keywords: "uptime latency blocks ops desk" },
-  { id: "security",      label: "Security Brief",               kind: "navigate", href: "/security",            icon: Shield,     keywords: "soc2 hsm audit compliance" },
+  { id: "security",      label: "Security Brief",               kind: "navigate", href: "/security",            icon: Shield,     keywords: "hsm audit compliance security" },
   { id: "networks",      label: "Networks",                     kind: "navigate", href: "/networks",            icon: Network,    keywords: "ethereum base solana canton" },
 
   // Scroll jumps (home page anchors)
@@ -54,13 +54,12 @@ const ACTIONS: Action[] = [
   { id: "faq",           label: "FAQ",                          hint: "Jump",    kind: "scroll",   target: "faq",    icon: FileText,  keywords: "questions answers" },
   { id: "agenticSection",label: "Agentic round trip demo",      hint: "Jump",    kind: "scroll",   target: "agentic",icon: Rocket,    keywords: "demo round trip atlas" },
 
-  // Reports & docs
-  { id: "report2025",    label: "2025 Operations Report",       hint: "PDF",     kind: "navigate", href: "/report/2025",         icon: FileText,  keywords: "annual report uptime slashing security pdf" },
-
   // Contact
   { id: "contact",       label: "Contact the operations desk",  kind: "navigate", href: "/contact",             icon: Mail,       keywords: "talk to us email support" },
   { id: "waitlist",      label: "Join agentic waitlist",        kind: "scroll",   target: "waitlist",           icon: Rocket,     keywords: "beta early access" },
 ];
+
+const MAX_RESULTS = 10;
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -68,6 +67,8 @@ export function CommandPalette() {
   const [idx, setIdx] = useState(0);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   // Register the global shortcut.
   useEffect(() => {
@@ -104,16 +105,23 @@ export function CommandPalette() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return ACTIONS;
-    return ACTIONS.filter((a) =>
-      (a.label + " " + (a.keywords ?? "")).toLowerCase().includes(q)
-    );
+    const matched = !q
+      ? ACTIONS
+      : ACTIONS.filter((a) =>
+          (a.label + " " + (a.keywords ?? "")).toLowerCase().includes(q)
+        );
+    return matched.slice(0, MAX_RESULTS);
   }, [query]);
 
   // Clamp the highlighted index when results shrink.
   useEffect(() => {
     if (idx >= results.length) setIdx(Math.max(0, results.length - 1));
   }, [results.length, idx]);
+
+  // Keep the highlighted item visible when navigating via keyboard.
+  useEffect(() => {
+    itemRefs.current[idx]?.scrollIntoView({ block: "nearest" });
+  }, [idx]);
 
   const execute = (a: Action) => {
     setOpen(false);
@@ -186,7 +194,10 @@ export function CommandPalette() {
         </div>
 
         {/* Results */}
-        <ul className="max-h-[50vh] overflow-y-auto py-2">
+        <ul
+          ref={listRef}
+          className="max-h-[50vh] overflow-y-auto overscroll-contain py-2"
+        >
           {results.length === 0 ? (
             <li className="px-4 py-8 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
               No matches
@@ -196,7 +207,7 @@ export function CommandPalette() {
               const Icon = a.icon;
               const active = i === idx;
               return (
-                <li key={a.id}>
+                <li key={a.id} ref={(el) => { itemRefs.current[i] = el; }}>
                   <button
                     type="button"
                     onClick={() => execute(a)}

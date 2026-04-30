@@ -1,14 +1,21 @@
 export const hero = {
-  eyebrow: "§ 01 — The Operations Desk",
+  eyebrow: "The Operations Desk",
   headline: {
     // Three beats. Rhythm matters.
-    core: "Institutional infrastructure",
-    coreB: "for every protocol —",
+    core: "Validators, RPC, and agentic rails",
+    coreB: "for serious operators —",
     agentic: "zero slashing. zero downtime. proven.",
   },
-  sub: "We run validators, RPC, and agent-native endpoints across 50+ mainnets. 99.99% uptime SLA. Zero slashing incidents on record.",
-  primaryCta: { label: "Talk to the operations desk", href: "/contact" },
+  sub: "We run non-custodial validators, multi-region RPC, and agentic primitives for protocols, funds, and builders who can't afford a missed slot. You keep the keys. We keep the lights on.",
+  primaryCta: { label: "Talk to us", href: "/contact" },
   secondaryCta: { label: "See live SLA", href: "#proof" },
+  // Hero bottom metrics strip — SSR-seeded, incremented on client
+  metrics: [
+    { label: "Validator uptime", sub: "Rolling 365 days", value: "99.99%", live: true },
+    { label: "Networks online", sub: "PoS mainnets", value: "50+" },
+    { label: "Blocks signed (24h)", sub: "Across all validators", value: "184,312", live: true },
+    { label: "Slashing events", sub: "Since inception", value: "0" },
+  ],
   // Live telemetry strings — displayed in OpsDesk panel.
   // All values are seeded server-side; the "last block" line
   // increments client-side as a gentle ticker.
@@ -27,8 +34,8 @@ export const hero = {
 
 export const protocolOps = {
   eyebrow: "Primary Product",
-  title: "Validators, operated as a production system.",
-  sub: "L1s, L2s, and AVSs contract us to run their validators so their networks decentralize without regressing on uptime, signer security, or attestation performance. Genesis-set eligible across every major protocol family.",
+  title: "Validator operations for networks and institutions.",
+  sub: "We run validators on behalf of L1s, L2s, and AVS operators — helping protocols decentralize without sacrificing uptime, signer security, or attestation performance. Genesis-set eligible across every major protocol family.",
   capabilities: [
     {
       headline: "We ship before mainnet does.",
@@ -48,16 +55,16 @@ export const protocolOps = {
     {
       headline: "A public dashboard. Not a quarterly PDF.",
       title: "Audit-ready reporting",
-      body: "Uptime, rewards, attestation rates, missed blocks — exposed live. SOC 2 Type II audited; full report available under NDA.",
+      body: "Uptime, rewards, attestation rates, missed blocks — exposed live. Third-party audited infrastructure; security brief available under NDA.",
     },
     {
       headline: "Keys stay in the HSM. Always.",
       title: "Signer custody",
-      body: "SOC 2-aligned operations. Third-party audited infrastructure. Signing keys isolated in hardware across multi-region clusters, with remote signers in front of every validator.",
+      body: "Third-party audited infrastructure. Signing keys isolated in hardware across multi-region clusters, with remote signers in front of every validator.",
     },
   ],
   ctas: [
-    { label: "Partner with us", href: "/contact", variant: "primary" as const },
+    { label: "Become a network partner", href: "/contact", variant: "primary" as const },
     { label: "Read the security brief", href: "/security", variant: "secondary" as const },
   ],
 };
@@ -116,8 +123,8 @@ export const infraPlatform = {
 
 export const agentic = {
   eyebrow: "Private beta · limited partners",
-  title: "The round trip, done in one call.",
-  sub: "Atlas, an autonomous agent, wants to swap 50,000 USDC to wETH on Base. On a legacy stack that's nine sequential calls. On ours it's one — intent in, receipt out, 214 ms.",
+  title: "Built for AI agents, not just applications.",
+  sub: "Infrastructure primitives for autonomous agents: abstracted RPC, per-request payments, and agent-to-agent execution. One endpoint accepts an intent, resolves pricing, signs, and settles on-chain — in a single round trip.",
   // "vs. the legacy stack" comparison data — used by the LegacyStackCompare viz.
   legacyCalls: [
     "eth_gasPrice",
@@ -138,20 +145,20 @@ export const agentic = {
   blocks: [
     {
       title: "Agentic RPC",
-      body: "One endpoint per intent. Nonce, gas, retries, and chain selection happen on our side — your agent gets a signed transaction back.",
+      body: "Agents execute blockchain actions through abstracted endpoints. Gas estimation, routing, nonce management, and error handling — all resolved server-side. Your agent gets a signed receipt, not a stack trace.",
       status: "Private beta",
       statusTone: "agentic" as const,
     },
     {
       title: "Agent Payments API",
-      body: "Metered per request. Agents settle in stablecoins as they execute — no invoices, no API keys to rotate, no plan tiers.",
-      status: "Coming soon",
+      body: "Pay-per-request infrastructure. Each agent call is metered and billed in stablecoin — no invoices, no plan tiers, no API key rotation.",
+      status: "Beta",
       statusTone: "neutral" as const,
     },
     {
       title: "Agent-to-Agent Execution",
-      body: "A settlement layer for agents that transact with each other: discovery, signing, dispute, finality.",
-      status: "Research",
+      body: "Agents discover, negotiate, and transact with other agents autonomously. Auditable, reversible, bounded by policy. On-chain audit trail included.",
+      status: "Roadmap",
       statusTone: "neutral" as const,
     },
   ],
@@ -159,43 +166,45 @@ export const agentic = {
 };
 
 export const builtFor = {
-  title: "Built for the teams Web3 runs on.",
+  title: "Who we build for.",
   segments: [
     {
-      audience: "Protocols",
-      descriptor: "L1s · L2s · AVSs",
+      audience: "L1 & L2 Networks",
+      descriptor: "Protocols · Foundations · DAOs",
       problem:
-        "You need a validator partner that can decentralize your network and go from testnet to mainnet without a migration.",
+        "We run validators on your network to help decentralize it. From genesis set to mainnet expansion, we operate as a trusted node operator — governance-aligned, never adversarial.",
       outcomes: [
-        "Testnet-to-mainnet continuity",
-        "Genesis-set eligible",
-        "Dedicated protocol engineering",
+        "Genesis validator sets",
+        "Testnet → mainnet continuity",
+        "Governance-aligned voting",
+        "Network-wide monitoring",
       ],
-      cta: { label: "Partner with us", href: "/contact?type=protocol" },
+      cta: { label: "Become a partner", href: "/contact?type=protocol" },
     },
     {
-      audience: "Foundations & DAOs",
-      descriptor: "Treasuries · Councils · Grants",
+      audience: "Funds & Institutions",
+      descriptor: "Treasuries · Funds · Councils",
       problem:
-        "You need transparent operators, auditable reporting, and a partner aligned with your governance — not their own book.",
+        "Stake without transferring custody. Report without rebuilding your data pipeline. We operate the infrastructure; you retain governance and keys.",
       outcomes: [
-        "Slashing-insured validator ops",
-        "Audit-ready performance reports",
-        "Dedicated support channel, named engineer",
+        "Audit-ready reporting",
+        "99.99% uptime SLA",
+        "Dedicated deployments",
       ],
-      cta: { label: "Talk to us", href: "/contact" },
+      cta: { label: "Book a call", href: "/contact" },
     },
     {
-      audience: "Developers & AI Builders",
-      descriptor: "Indie · Startups · Agent devs",
+      audience: "Developers & AI Teams",
+      descriptor: "Builders · Startups · Agent devs",
       problem:
-        "You need RPC that doesn't rate-limit and infrastructure your agents can call directly.",
+        "Ship on 50+ networks without writing the plumbing. Production-grade RPC with the SLA your users deserve — and agentic primitives when you're ready.",
       outcomes: [
-        "High-throughput RPC, pay-as-you-go",
-        "Agentic RPC early access",
-        "SDKs and drop-in endpoints",
+        "Managed nodes & RPC",
+        "Agentic RPC beta access",
+        "Sub-40ms reads, 12 regions",
+        "Dedicated capacity available",
       ],
-      cta: { label: "Start building", href: "/docs" },
+      cta: { label: "Talk to engineering", href: "/contact?type=builder" },
     },
   ],
 };
@@ -219,10 +228,6 @@ export const faq = {
       a: "99.99% validator uptime averaged across all operated mainnets over the trailing 90 days. Zero slashing incidents have occurred on any validator we've operated, since inception.",
     },
     {
-      q: "Is InfraSingularity SOC 2 certified?",
-      a: "Yes. We are SOC 2 Type II audited. The current report is available to qualified counterparties under NDA.",
-    },
-    {
       q: "What is an agentic RPC endpoint?",
       a: "An agentic RPC endpoint accepts a single intent (e.g. swap, transfer, stake) and handles gas estimation, nonce management, transaction signing under scoped authority, broadcast, and confirmation in one round trip. Compared to a legacy JSON-RPC stack, which typically requires nine or more sequential calls, it reduces end-to-end latency and removes the need for agents to manage private keys.",
     },
@@ -236,16 +241,17 @@ export const faq = {
     },
     {
       q: "How do I get started?",
-      a: "Contact the operations desk at /contact or email ops@infrasingularity.com. A named engineer will reply within one business day. For agentic RPC access, join the private-beta waitlist.",
+      a: "Contact the operations desk at /contact or email product@infrasingularity.com. A named engineer will reply within one business day. For agentic RPC access, join the private-beta waitlist.",
     },
   ],
 };
 
 export const finalCta = {
   title: "Put your workload on infrastructure that's built to run it.",
-  sub: "One conversation. A named engineer. A reply within one business day.",
+  sub: "One conversation. A named engineer. A reply within one business day. No custody transfer. No lock-in.",
   ctas: [
     { label: "Talk to the operations team", href: "/contact", variant: "primary" as const },
+    { label: "See live status", href: "/status", variant: "secondary" as const },
   ],
 };
 
@@ -260,7 +266,7 @@ type TrustMetric = {
 export const trust: { eyebrow: string; metrics: TrustMetric[]; footnote?: string } = {
   eyebrow: "Last 90 days · live",
   metrics: [
-    { label: "Validator uptime", value: 99.994, suffix: "%", decimals: 3 },
+    { label: "Validator uptime", value: 99.99, suffix: "%", decimals: 2 },
     { label: "RPC response · p50", value: 37, suffix: "ms" },
     { label: "Slashing events", value: 0, suffix: "" },
   ],
@@ -291,21 +297,16 @@ export const partnerBadges: PartnerBadge[] = [
     logo: "/partners/canton.svg",
     logoAspect: "square",
   },
-  {
-    label: "SOC 2 Type II",
-    sub: "Current report available under NDA",
-    href: "/security",
-  },
 ];
 
 export const security = {
-  eyebrow: "§ 04 — Security & Posture",
+  eyebrow: "Security & Posture",
   title: "Security you can underwrite, not just read about.",
   sub: "We operate to the posture your risk team needs to green-light. Not marketing claims — reports, hardware attestations, and public incident history.",
   blocks: [
     {
-      label: "SOC 2 Type II",
-      body: "Current report available under NDA. Covers operations, change management, and key custody.",
+      label: "Audit & compliance",
+      body: "Third-party audited operations covering change management and key custody. Security brief available under NDA.",
     },
     {
       label: "HSM-backed keys",
@@ -339,7 +340,7 @@ export const proof: {
   rows: ProofRow[];
   quote: { body: string; name: string; role: string };
 } = {
-  eyebrow: "§ 05 — Proof",
+  eyebrow: "Proof",
   title: "Operated for the protocols building Web3.",
   sub: "A partial list of the networks we run infrastructure on today. Our commit log is denser than our marketing page — this is the shape of it.",
   rows: [

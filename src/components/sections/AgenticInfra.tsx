@@ -1,25 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SectionMarker } from "@/components/ui/SectionMarker";
-import { Badge } from "@/components/ui/Badge";
-import { AgenticFlow } from "@/components/viz/AgenticFlow";
-import { LegacyStackCompare } from "@/components/viz/LegacyStackCompare";
-import { WaitlistForm } from "@/components/ui/WaitlistForm";
-import { agentic } from "@/content/copy";
+import { AgenticSwimLane } from "@/components/viz/AgenticSwimLane";
 import { useScrollReveal } from "@/components/motion/useScrollReveal";
 
-/**
- * AgenticInfra — "The Round Trip"
- *
- * Narrative structure:
- *   1. Setup  — introduce Atlas + the 50k USDC→wETH scenario
- *   2. Compare — legacy stack (9 calls) vs ours (1 call)
- *   3. Demo   — live phase-by-phase flow of what happens inside the one call
- *   4. Offer  — three agentic products + waitlist
- */
+const PRODUCTS = [
+  {
+    title: "Agentic RPC",
+    status: "Live",
+    desc: "Agents execute blockchain actions through abstracted endpoints. No gas math, no nonce management.",
+  },
+  {
+    title: "Agent Payments API",
+    status: "Beta",
+    desc: "Pay-per-request infrastructure with microtransactions metered per execution.",
+  },
+  {
+    title: "Agent-to-Agent",
+    status: "Roadmap",
+    desc: "Agents discover, negotiate, and transact autonomously with auditable settlement.",
+  },
+];
+
 export function AgenticInfra() {
   const rootRef = useRef<HTMLElement>(null);
   useScrollReveal(rootRef, { selector: "[data-reveal]", stagger: 0.08 });
@@ -28,94 +33,74 @@ export function AgenticInfra() {
     <section
       ref={rootRef}
       id="agentic"
-      className="relative overflow-hidden py-28 md:py-36"
+      className="relative border-t border-[var(--color-border-subtle)] bg-black py-20 md:py-24"
     >
-      {/* Soft brass ambient — barely there */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 40% at 50% 30%, rgba(201,168,106,0.05), transparent 60%)",
-        }}
-      />
-
       <Container>
-        <div className="max-w-3xl">
-          <div data-reveal>
-            <SectionMarker number="03" label="Agentic Infrastructure" tone="agentic" />
+        {/* Section head */}
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
+          <div className="max-w-3xl">
+            <div data-reveal className="mb-5 inline-flex items-center gap-2">
+              <span className="rounded-full bg-[var(--color-text-primary)] px-2 py-[3px] font-mono text-[10px] font-medium uppercase tracking-[0.10em] text-[var(--color-accent-ink)]">
+                New
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+                Agentic infrastructure
+              </span>
+            </div>
+            <h2
+              data-reveal
+              className="font-display-editorial text-4xl font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-5xl"
+            >
+              Built for AI agents,{" "}
+              <span className="text-[var(--color-text-muted)]">not just applications.</span>
+            </h2>
+            <p
+              data-reveal
+              className="mt-5 max-w-2xl text-[17px] leading-[1.5] text-[var(--color-text-secondary)]"
+            >
+              Infrastructure primitives for autonomous agents: abstracted RPC,
+              per-request payments, and agent-to-agent execution. Ready for
+              software that transacts on its own.
+            </p>
           </div>
-          <h2
+          <Link
             data-reveal
-            className="mt-6 font-display-editorial text-4xl font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-5xl lg:text-[3.5rem]"
+            href="/agentic"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-primary)] transition-all hover:gap-2.5"
           >
-            {agentic.title}
-          </h2>
-          <p
-            data-reveal
-            className="mt-5 max-w-2xl text-[17px] leading-[1.65] text-[var(--color-text-secondary)] text-pretty"
-          >
-            {agentic.sub}
-          </p>
+            View agentic product
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
-        {/* Compare — the single "aww" moment for technical buyers */}
-        <div data-reveal className="mt-12">
-          <LegacyStackCompare />
-        </div>
-
-        {/* Demo — inside the one call */}
+        {/* 3-up product strip */}
         <div
           data-reveal
-          className="mt-20 border-t border-[var(--color-border-subtle)] pt-12"
+          className="mb-10 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-border-subtle)] md:grid-cols-3"
         >
-          <div className="mb-8 flex items-baseline justify-between">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
-              Inside the one call
-            </div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
-              Live demo
-            </div>
-          </div>
-          <AgenticFlow />
-        </div>
-
-        {/* Product blocks */}
-        <div className="mt-20 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {agentic.blocks.map((b) => (
-            <div
-              key={b.title}
-              data-reveal
-              className="relative flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)]/70 p-6 transition-colors hover:border-[var(--color-accent)]/30"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-xl font-medium tracking-tight text-[var(--color-text-primary)]">
-                  {b.title}
+          {PRODUCTS.map((p) => (
+            <div key={p.title} className="bg-black p-7">
+              <div className="mb-2.5 flex items-center justify-between">
+                <h3 className="font-display text-[16px] font-medium tracking-tight text-[var(--color-text-primary)]">
+                  {p.title}
                 </h3>
-                <Badge tone={b.statusTone}>{b.status}</Badge>
+                <span className="rounded-full border border-[var(--color-border-strong)] px-1.5 py-[2px] font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                  {p.status}
+                </span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                {b.body}
+              <p className="text-[13px] leading-[1.55] text-[var(--color-text-muted)]">
+                {p.desc}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Waitlist */}
-        <div
-          data-reveal
-          className="mt-16 flex flex-col items-center gap-4 rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-elevated)]/60 p-8 text-center"
-        >
-          <Eyebrow tone="accent">Early access</Eyebrow>
-          <h3 className="font-display-editorial text-2xl font-light tracking-tight text-[var(--color-text-primary)]">
-            Join the agentic infrastructure waitlist
-          </h3>
-          <p className="max-w-md text-sm text-[var(--color-text-secondary)]">
-            Get API keys when we open up. No spam — just one email when we&rsquo;re live.
+        {/* Swim-lane sequence demo */}
+        <div data-reveal>
+          <AgenticSwimLane />
+          <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+            This runs against mainnet. The latencies are real.
           </p>
-          <div className="mt-2 flex justify-center">
-            <WaitlistForm />
-          </div>
         </div>
       </Container>
     </section>

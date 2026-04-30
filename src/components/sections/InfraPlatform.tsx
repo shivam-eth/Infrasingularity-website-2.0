@@ -1,146 +1,161 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { SectionMarker } from "@/components/ui/SectionMarker";
-import { Card } from "@/components/ui/Card";
-import { Iso3DIcon } from "@/components/ui/Iso3DIcon";
-import { infraPlatform } from "@/content/copy";
+import { InfraVisual } from "@/components/viz/InfraVisual";
 import { useScrollReveal } from "@/components/motion/useScrollReveal";
-import { gsap } from "@/components/motion/gsap-register";
-import { useReducedMotion } from "@/components/motion/useReducedMotion";
+
+type Variant = "validator" | "naas" | "rpc" | "cluster";
+
+const PRODUCTS: {
+  tag: string;
+  title: string;
+  tagline: string;
+  desc: string;
+  points: string[];
+  visual: Variant;
+  href: string;
+}[] = [
+  {
+    tag: "01",
+    title: "Validator Infrastructure",
+    tagline: "Operate validators like Google operates clusters.",
+    desc: "Multi-region validator operations with automatic failover and hardware-backed signing. Zero ops team required on your side.",
+    points: ["99.99% uptime SLA", "Automatic failover", "HSM-backed signing", "Per-chain tuning"],
+    visual: "validator",
+    href: "/validator",
+  },
+  {
+    tag: "02",
+    title: "Node-as-a-Service",
+    tagline: "50 chains. One endpoint. No 3am pages.",
+    desc: "Full nodes, archive nodes, and indexers across 50+ networks. Pay only for what you use.",
+    points: ["50+ networks", "Archive support", "Webhooks & subs", "SLA-backed"],
+    visual: "naas",
+    href: "/naas",
+  },
+  {
+    tag: "03",
+    title: "RPC Infrastructure",
+    tagline: "The closest edge to every user you have.",
+    desc: "Dedicated and shared RPC with request-level routing. Sub-100ms reads from the nearest edge.",
+    points: ["Dedicated tier", "Shared pool", "Geo routing", "WebSocket + HTTP"],
+    visual: "rpc",
+    href: "/rpc",
+  },
+  {
+    tag: "04",
+    title: "Dedicated Clusters",
+    tagline: "Rent the cluster. Own the tenancy.",
+    desc: "Isolated, multi-region clusters with auto-scaling and private networking. For teams with capacity or compliance needs.",
+    points: ["Multi-region", "Auto-scaling", "Private networking", "Isolated capacity"],
+    visual: "cluster",
+    href: "/clusters",
+  },
+];
 
 export function InfraPlatform() {
   const rootRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-
-  useScrollReveal(rootRef, { selector: "[data-reveal]", stagger: 0.1 });
-
-  // Scroll-scrubbed parallax: each card rises at a slightly different rate as
-  // the section enters the viewport, giving the grid depth instead of the
-  // usual flat fade-up.
-  useEffect(() => {
-    const grid = gridRef.current;
-    const root = rootRef.current;
-    if (!grid || !root || reduced) return;
-
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>("[data-pcard]", grid);
-      cards.forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          { yPercent: 12 + i * 4 },
-          {
-            yPercent: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              start: "top 85%",
-              end: "center 40%",
-              scrub: 0.6,
-            },
-          }
-        );
-      });
-    }, root);
-
-    return () => ctx.revert();
-  }, [reduced]);
+  useScrollReveal(rootRef, { selector: "[data-reveal]", stagger: 0.08 });
 
   return (
     <section
       ref={rootRef}
       id="infrastructure"
-      className="relative py-20 md:py-24"
+      className="relative border-t border-[var(--color-border-subtle)] py-20 md:py-24"
     >
       <Container>
-        <div className="max-w-2xl">
-          <div data-reveal>
-            <SectionMarker number="03" label={infraPlatform.eyebrow} tone="accent" />
+        {/* Section head — eyebrow + headline + lead */}
+        <div className="mb-14 grid items-end gap-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <div
+              data-reveal
+              className="mb-5 inline-flex items-center font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]"
+            >
+              <span className="mr-2.5 inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-text-primary)] align-middle" />
+              Infrastructure platform
+            </div>
+            <h2
+              data-reveal
+              className="max-w-3xl font-display-editorial text-4xl font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-5xl"
+            >
+              Infrastructure as products,{" "}
+              <span className="text-[var(--color-text-muted)]">not services.</span>
+            </h2>
+            <p
+              data-reveal
+              className="mt-5 max-w-xl text-[17px] leading-[1.5] text-[var(--color-text-secondary)]"
+            >
+              Four composable products with a shared SLA, shared billing, and a shared
+              control plane. Start with one, scale into all of them.
+            </p>
           </div>
-          <h2
-            data-reveal
-            className="mt-6 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-5xl"
-          >
-            {infraPlatform.title}
-          </h2>
-          <p
-            data-reveal
-            className="mt-5 text-[17px] text-[var(--color-text-secondary)]"
-          >
-            {infraPlatform.sub}
-          </p>
         </div>
 
-        <div
-          ref={gridRef}
-          className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2"
-        >
-          {infraPlatform.products.map((p) => (
-            <div
-              key={p.slug}
+        {/* Two-up product grid */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {PRODUCTS.map((p) => (
+            <article
+              key={p.tag}
               data-reveal
-              data-pcard
-              className="h-full [perspective:1200px]"
+              className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-card)] transition-colors hover:border-[var(--color-border-strong)]"
             >
-              <Card tilt glow className="flex h-full flex-col justify-between">
-                <div>
-                  <div className="flex items-start justify-between">
-                    {/* 3D isometric icon — gives each product a volumetric anchor */}
-                    <div className="-mt-2 -ml-1">
-                      <Iso3DIcon
-                        variant={p.slug as "validator" | "naas" | "rpc" | "clusters"}
-                      />
-                    </div>
-                    <Link
-                      href={p.href}
-                      aria-label={`Learn more about ${p.title}`}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border-subtle)] text-[var(--color-text-secondary)] transition-all hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] hover:-translate-y-0.5"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  </div>
+              {/* Visual — schematic illustration in dark band */}
+              <div className="relative h-[220px] overflow-hidden border-b border-[var(--color-border-subtle)] bg-black">
+                <InfraVisual variant={p.visual} />
+                {/* dotted overlay gives every visual the same texture floor */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 dotted-bg opacity-40"
+                />
+              </div>
 
-                  <h3 className="mt-4 font-display text-xl font-medium tracking-tight">
+              {/* Body */}
+              <div className="flex flex-1 flex-col p-7">
+                <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                  <h3 className="font-display text-[19px] font-medium leading-tight tracking-tight text-[var(--color-text-primary)]">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
-                    {p.summary}
-                  </p>
+                  <span className="flex-none font-mono text-[11px] text-[var(--color-text-faint)]">
+                    {p.tag}
+                  </span>
                 </div>
 
-                <ul className="mt-6 space-y-2 border-t border-[var(--color-border-subtle)] pt-5">
-                  {p.bullets.map((b) => (
-                    <li
-                      key={b}
-                      className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"
+                <p className="text-[14px] font-medium leading-snug text-[var(--color-text-primary)]">
+                  {p.tagline}
+                </p>
+                <p className="mt-3 text-[14px] leading-[1.5] text-[var(--color-text-muted)]">
+                  {p.desc}
+                </p>
+
+                <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-1.5">
+                  {p.points.map((pt) => (
+                    <div
+                      key={pt}
+                      className="flex items-center gap-2 text-[13px] text-[var(--color-text-secondary)]"
                     >
-                      <span
-                        aria-hidden
-                        className="mt-1.5 h-1 w-1 flex-none rounded-full bg-[var(--color-accent)]/70"
-                      />
-                      {b}
-                    </li>
+                      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className="flex-none">
+                        <path d="M2 5l2 2 4-5" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+                      </svg>
+                      {pt}
+                    </div>
                   ))}
-                </ul>
-              </Card>
-            </div>
+                </div>
+
+                <Link
+                  href={p.href}
+                  className="mt-[22px] inline-flex items-center gap-1.5 text-[13px] text-[var(--color-text-secondary)] transition-all hover:gap-2.5 hover:text-[var(--color-text-primary)]"
+                >
+                  Learn more
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
       </Container>
-
-      {/* Ambient depth field behind the grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-60"
-        style={{
-          background:
-            "radial-gradient(ellipse 50% 60% at 85% 40%, rgba(143,181,198,0.08), transparent 60%), radial-gradient(ellipse 40% 50% at 15% 80%, rgba(158,179,191,0.06), transparent 60%)",
-        }}
-      />
     </section>
   );
 }

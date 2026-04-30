@@ -34,8 +34,7 @@ const columns = [
     items: [
       { label: "Security", href: "/security" },
       { label: "Status", href: "/status" },
-      { label: "2025 Operations Report", href: "/report/2025" },
-      { label: "Responsible disclosure", href: "mailto:security@infrasingularity.com" },
+      { label: "Responsible disclosure", href: "mailto:product@infrasingularity.com" },
     ],
   },
 ];
@@ -58,7 +57,7 @@ export function Footer() {
               Validator operations and agent-ready infrastructure for Web3 protocols.
             </p>
             <p className="mt-6 text-sm text-[var(--color-text-muted)]">
-              contact@infrasingularity.com
+              product@infrasingularity.com
             </p>
           </div>
           {columns.map((col) => (
@@ -86,8 +85,8 @@ export function Footer() {
           <div className="flex gap-5">
             <Link href="https://twitter.com" className="hover:text-[var(--color-text-primary)]">Twitter</Link>
             <Link href="https://linkedin.com" className="hover:text-[var(--color-text-primary)]">LinkedIn</Link>
-            <Link href="mailto:privacy@infrasingularity.com" className="hover:text-[var(--color-text-primary)]">Privacy</Link>
-            <Link href="mailto:legal@infrasingularity.com" className="hover:text-[var(--color-text-primary)]">Legal</Link>
+            <Link href="mailto:product@infrasingularity.com" className="hover:text-[var(--color-text-primary)]">Privacy</Link>
+            <Link href="mailto:product@infrasingularity.com" className="hover:text-[var(--color-text-primary)]">Legal</Link>
           </div>
         </div>
       </Container>

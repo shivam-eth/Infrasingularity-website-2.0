@@ -8,7 +8,7 @@ import { Resend } from "resend";
  * Env vars:
  *   RESEND_API_KEY  — required to actually send
  *   MAIL_FROM       — "InfraSingularity <noreply@yourdomain.com>" (verified sender)
- *   MAIL_TO         — destination mailbox (default: contact@infrasingularity.com)
+ *   MAIL_TO         — destination mailbox (default: product@infrasingularity.com)
  */
 export async function sendMail(args: {
   subject: string;
@@ -17,7 +17,7 @@ export async function sendMail(args: {
 }): Promise<{ delivered: boolean; reason?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.MAIL_FROM;
-  const to = process.env.MAIL_TO ?? "contact@infrasingularity.com";
+  const to = process.env.MAIL_TO ?? "product@infrasingularity.com";
 
   if (!apiKey || !from) {
     // Intentionally not an error — preview envs should accept submissions

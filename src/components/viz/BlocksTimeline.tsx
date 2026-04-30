@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from "react";
 
 const CELLS = 100;
 
-// Deterministic seed — same sequence every render. 99.994% signed.
+// Deterministic seed — same sequence every render. 99.99% signed.
 function seedBlocks(n: number): boolean[] {
   const arr = new Array(n);
   // Pseudo-random-but-fixed pattern.

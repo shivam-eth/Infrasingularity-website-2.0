@@ -19,7 +19,7 @@ export default function AgenticPage() {
       <Navbar />
       <main id="main">
         <PageHeader
-          eyebrow="§ Agentic Infrastructure · Private beta"
+          eyebrow="Agentic Infrastructure · Private beta"
           title="The Web3 layer autonomous agents will transact on."
           sub="Agents don't hold private keys. They don't watch dashboards. They need one endpoint that accepts intent, prices it, signs it under scoped authority, and settles it on-chain — in a single round trip."
           tone="agentic"

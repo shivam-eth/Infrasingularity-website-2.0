@@ -63,10 +63,10 @@ export function ContactForm() {
         <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
           We&apos;ll reply within one business day — usually sooner. If it&apos;s urgent, ping{" "}
           <a
-            href="mailto:contact@infrasingularity.com"
+            href="mailto:product@infrasingularity.com"
             className="text-[var(--color-text-primary)] underline decoration-[var(--color-accent)]/40 underline-offset-4 hover:decoration-[var(--color-accent)]"
           >
-            contact@infrasingularity.com
+            product@infrasingularity.com
           </a>{" "}
           directly and we&apos;ll bump it up.
         </p>

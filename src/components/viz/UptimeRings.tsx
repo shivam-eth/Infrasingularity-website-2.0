@@ -94,9 +94,6 @@ function NetworkRing({ data }: { data: Ring }) {
       <div className="mt-1 font-mono tabular-nums text-[11px] text-[var(--color-accent)]">
         {pct}%
       </div>
-      <div className="mt-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-        {data.validators} vals · {data.blocks30d}
-      </div>
     </div>
   );
 }

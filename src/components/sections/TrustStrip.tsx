@@ -26,7 +26,7 @@ export function TrustStrip() {
     <section
       ref={rootRef}
       aria-label="Live network status"
-      className="relative py-14 md:py-16"
+      className="relative pt-14 pb-6 md:pt-16 md:pb-8"
     >
       <Container>
         {/* Live metrics — numeric, mono, tabular. Reads like a terminal. */}
@@ -42,14 +42,14 @@ export function TrustStrip() {
               </span>
               <span>{trust.eyebrow}</span>
             </div>
-            <a
+            {/* <a
               href="https://status.infrasingularity.com"
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-[var(--color-text-primary)]"
             >
               status.infrasingularity.com ↗
-            </a>
+            </a> */}
           </div>
 
           <div className="grid grid-cols-1 divide-y divide-[var(--color-border-subtle)] md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -87,7 +87,7 @@ export function TrustStrip() {
         {/* Partner & compliance badges — institutional trust signals */}
         <div
           data-reveal
-          className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3"
+          className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2"
         >
           {partnerBadges.map((b, i) => {
             const Icon = badgeIcons[i % badgeIcons.length];

@@ -30,7 +30,7 @@ export default function StatusPage() {
       <Navbar />
       <main id="main">
         <PageHeader
-          eyebrow="§ Live · Public"
+          eyebrow="Live · Public"
           title="The operations desk, open to the public."
           sub="Real-time validator uptime, signed-block cadence, and regional RPC latency. Seeded from production telemetry, refreshed continuously. No login, no NDA."
         />

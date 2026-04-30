@@ -4,14 +4,13 @@ import { useRef } from "react";
 import { ShieldCheck, Cpu, FileCheck2, ScrollText } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { SectionMarker } from "@/components/ui/SectionMarker";
-import { Button } from "@/components/ui/Button";
 import { SlashingRail } from "@/components/viz/SlashingRail";
 import { security } from "@/content/copy";
 import { useScrollReveal } from "@/components/motion/useScrollReveal";
 
 const icons = [FileCheck2, Cpu, ShieldCheck, ScrollText];
 
-export function Security() {
+export function Security({ showSlashingRail = false }: { showSlashingRail?: boolean } = {}) {
   const rootRef = useRef<HTMLElement>(null);
   useScrollReveal(rootRef, { selector: "[data-reveal]", stagger: 0.08 });
 
@@ -19,16 +18,16 @@ export function Security() {
     <section
       ref={rootRef}
       id="security"
-      className="relative py-28 md:py-36"
+      className="relative py-20 md:py-24"
     >
       <Container>
         <div className="max-w-2xl">
           <div data-reveal>
-            <SectionMarker number="04" label="Security & Posture" tone="accent" />
+            <SectionMarker number="06" label="Security & Posture" tone="accent" />
           </div>
           <h2
             data-reveal
-            className="mt-6 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-5xl"
+            className="mt-6 font-display-editorial text-4xl font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-5xl"
           >
             {security.title}
           </h2>
@@ -68,16 +67,14 @@ export function Security() {
           })}
         </div>
 
-        {/* Interactive slashing-condition rail — the trust-ceiling content */}
-        <div data-reveal className="mt-16">
-          <SlashingRail />
-        </div>
+        {/* Interactive slashing-condition rail — only on /security to keep
+            cognitive load lower on the landing page */}
+        {showSlashingRail && (
+          <div data-reveal className="mt-16">
+            <SlashingRail />
+          </div>
+        )}
 
-        <div data-reveal className="mt-10">
-          <Button href={security.cta.href} variant="secondary" icon>
-            {security.cta.label}
-          </Button>
-        </div>
       </Container>
     </section>
   );

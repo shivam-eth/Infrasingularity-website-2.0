@@ -37,9 +37,6 @@ export function SectionMarker({
         className
       )}
     >
-      <span className="text-[22px] font-light leading-none tracking-tight" style={{ color }}>
-        §&nbsp;{number}
-      </span>
       <span className="h-px flex-1" style={{ background: `color-mix(in oklab, ${color} 30%, transparent)` }} />
       <span className="text-[var(--color-text-muted)]">{label}</span>
     </div>

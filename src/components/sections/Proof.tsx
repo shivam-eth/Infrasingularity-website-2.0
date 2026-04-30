@@ -19,15 +19,15 @@ export function Proof() {
   useScrollReveal(rootRef, { selector: "[data-reveal]", stagger: 0.04 });
 
   return (
-    <section ref={rootRef} id="proof" className="relative py-28 md:py-36">
+    <section ref={rootRef} id="proof" className="relative py-20 md:py-24">
       <Container>
         <div className="max-w-2xl">
           <div data-reveal>
-            <SectionMarker number="05" label="Proof" tone="accent" />
+            <SectionMarker number="07" label="Proof" tone="accent" />
           </div>
           <h2
             data-reveal
-            className="mt-6 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-5xl"
+            className="mt-6 font-display-editorial text-4xl font-light leading-[1.05] tracking-tight text-balance text-[var(--color-text-primary)] sm:text-5xl"
           >
             {proof.title}
           </h2>

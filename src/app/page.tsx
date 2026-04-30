@@ -6,6 +6,7 @@ import { TrustStrip } from "@/components/sections/TrustStrip";
 import { InstitutionalStaking } from "@/components/sections/InstitutionalStaking";
 import { AgenticInfra } from "@/components/sections/AgenticInfra";
 import { InfraPlatform } from "@/components/sections/InfraPlatform";
+import { BuiltFor } from "@/components/sections/BuiltFor";
 import { Security } from "@/components/sections/Security";
 import { Proof } from "@/components/sections/Proof";
 import { FAQ, FAQJsonLd } from "@/components/sections/FAQ";
@@ -21,6 +22,7 @@ export default function HomePage() {
         <InstitutionalStaking />
         <AgenticInfra />
         <InfraPlatform />
+        <BuiltFor />
         <Security />
         <Proof />
         <FAQ />

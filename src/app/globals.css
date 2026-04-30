@@ -1,36 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  /* Canvas — full black, per brand direction. */
-  --color-canvas: #000000;
-  --color-elevated: #0C0C12;
-  --color-card: #111118;
+  /* Canvas — monochrome stack per Claude design handoff. */
+  --color-canvas: #0A0A0A;
+  --color-elevated: #161616;
+  --color-card: #111111;
 
-  /* Borders carry a faint violet tint — ties to accent without
-     overwhelming low-density areas. */
-  --color-border-subtle: rgba(155, 127, 232, 0.09);
-  --color-border-strong: rgba(155, 127, 232, 0.20);
+  /* Borders — neutral whites at low alpha. */
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+  --color-border-bright: rgba(255, 255, 255, 0.20);
 
-  /* Text — warm primary from PDF headlines; cool secondary from PDF body. */
-  --color-text-primary: #EEEAE4;
-  --color-text-secondary: #9A9AA8;
-  --color-text-muted: #5A5A6A;
+  /* Text — Zinc-aligned grayscale. */
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+  --color-text-faint: #52525B;
 
-  /* Brand — violet/purple. Primary accent from PDF icon set + eyebrows.
-     Permanent brand identity, not a campaign colour. */
-  --color-accent: #9B7FE8;          /* violet — PDF primary */
-  --color-accent-soft: #B09AF0;     /* lifted violet — hover states */
-  --color-accent-dim: #6A4FC8;      /* deep violet — borders, fills */
-  --color-accent-ink: #08060F;      /* ink on violet buttons */
+  /* Accent — pure white per design handoff. */
+  --color-accent: #FAFAFA;
+  --color-accent-soft: #FFFFFF;
+  --color-accent-dim: rgba(250, 250, 250, 0.08);
+  --color-accent-ink: #000000;
 
-  /* Signal — reserved strictly for live operational semantics.
-     Do not use for decoration. */
-  --color-signal-live: #6FE0A6;
+  /* Signal — green reserved strictly for live/operational semantics. */
+  --color-signal-live: #86EFAC;
   --color-signal-alert: #E88A6F;
 
   /* Back-compat aliases — existing components reference these. */
-  --color-accent-agentic: #B09AF0;
-  --color-accent-trust: #6FE0A6;
+  --color-accent-agentic: #FAFAFA;
+  --color-accent-trust: #86EFAC;
 
   --radius-card: 14px;
   --radius-pill: 999px;
@@ -55,14 +54,14 @@
   body {
     min-height: 100dvh;
     background:
-      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(155, 127, 232, 0.07), transparent 55%),
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 255, 255, 0.04), transparent 55%),
       var(--color-canvas);
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(155, 127, 232, 0.28);
-    color: var(--color-text-primary);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 }
 
@@ -74,8 +73,6 @@
   .text-balance { text-wrap: balance; }
   .text-pretty  { text-wrap: pretty; }
 
-  /* Editorial display weight axis — Fraunces variable.
-     Soft axis (SOFT) tames the serifs; Opsz=144 engages display optical sizing. */
   .font-display-editorial {
     font-family: var(--font-display);
     font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
@@ -84,10 +81,15 @@
 
   .grid-bg {
     background-image:
-      linear-gradient(rgba(155, 127, 232, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(155, 127, 232, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black 40%, transparent 75%);
+  }
+
+  .dotted-bg {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
   .hairline {
@@ -100,8 +102,6 @@
     );
   }
 
-  /* Pulse used by live-status dots in the ops desk + proof table.
-     Small, slow — never distracting. */
   @keyframes live-pulse {
     0%, 100% { opacity: 1; }
     50%      { opacity: 0.35; }
@@ -112,7 +112,7 @@
     height: 6px;
     border-radius: 999px;
     background: var(--color-signal-live);
-    box-shadow: 0 0 0 3px rgba(111, 224, 166, 0.12);
+    box-shadow: 0 0 8px rgba(134, 239, 172, 0.6);
     animation: live-pulse 2.4s ease-in-out infinite;
   }
 }

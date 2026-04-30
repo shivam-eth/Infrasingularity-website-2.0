@@ -54,10 +54,10 @@ export default function ContactPage() {
                   </div>
                 </div>
                 <a
-                  href="mailto:contact@infrasingularity.com"
+                  href="mailto:product@infrasingularity.com"
                   className="mt-2 block font-display text-base text-[var(--color-text-primary)] hover:text-[var(--color-accent)]"
                 >
-                  contact@infrasingularity.com
+                  product@infrasingularity.com
                 </a>
                 <p className="mt-2 text-xs text-[var(--color-text-muted)]">
                   Goes to the same team. Same reply time.

@@ -34,7 +34,7 @@ export function FinalCTA() {
   }, [reduced]);
 
   return (
-    <section ref={rootRef} className="relative py-28 md:py-36">
+    <section ref={rootRef} className="relative py-20 md:py-24">
       <Container>
         <div
           data-reveal
@@ -46,7 +46,7 @@ export function FinalCTA() {
             className="pointer-events-none absolute -left-40 -top-40 h-[400px] w-[400px] rounded-full"
             style={{
               background:
-                "radial-gradient(closest-side, rgba(143,181,198,0.18), transparent 70%)",
+                "radial-gradient(closest-side, rgba(255,255,255,0.08), transparent 70%)",
             }}
           />
           <div
@@ -54,7 +54,7 @@ export function FinalCTA() {
             className="pointer-events-none absolute -bottom-40 -right-40 h-[400px] w-[400px] rounded-full"
             style={{
               background:
-                "radial-gradient(closest-side, rgba(158,179,191,0.15), transparent 70%)",
+                "radial-gradient(closest-side, rgba(255,255,255,0.05), transparent 70%)",
             }}
           />
 
@@ -64,7 +64,7 @@ export function FinalCTA() {
             className="pointer-events-none absolute inset-x-0 top-0 h-px"
             style={{
               background:
-                "linear-gradient(90deg, transparent, rgba(143,181,198,0.5), transparent)",
+                "linear-gradient(90deg, transparent, rgba(255,255,255,0.30), transparent)",
             }}
           />
 
@@ -82,7 +82,7 @@ export function FinalCTA() {
 
           <h2
             data-reveal
-            className="relative mx-auto max-w-2xl font-display text-4xl font-medium leading-[1.08] tracking-tight text-balance sm:text-5xl"
+            className="relative mx-auto max-w-2xl font-display-editorial text-4xl font-light leading-[1.05] tracking-tight text-balance sm:text-5xl"
           >
             {finalCta.title}
           </h2>

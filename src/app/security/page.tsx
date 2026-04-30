@@ -11,7 +11,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 export const metadata: Metadata = {
   title: "Security",
   description:
-    "SOC 2 Type II, FIPS 140-2 L3 HSMs, slashing insurance, and public post-mortems. The security posture institutional risk teams can underwrite.",
+    "FIPS 140-2 L3 HSMs, slashing insurance, third-party audited operations, and public post-mortems. The security posture institutional risk teams can underwrite.",
   alternates: { canonical: "/security" },
 };
 
@@ -19,7 +19,7 @@ const posture = [
   {
     label: "Audit & compliance",
     items: [
-      "SOC 2 Type II — current report under NDA",
+      "Security brief — available under NDA",
       "Penetration tests — annual, with remediation tracked publicly",
       "Access reviews — quarterly, with documented approvers",
     ],
@@ -52,7 +52,7 @@ const posture = [
 
 const policies = [
   { title: "Security brief (PDF)", sub: "Full posture document — available under NDA", href: "/contact?type=security-brief" },
-  { title: "Responsible disclosure", sub: "security@infrasingularity.com · PGP key on request", href: "mailto:security@infrasingularity.com" },
+  { title: "Responsible disclosure", sub: "product@infrasingularity.com · PGP key on request", href: "mailto:product@infrasingularity.com" },
   { title: "Status page", sub: "Raw metrics, not averages", href: "https://status.infrasingularity.com" },
   { title: "Post-mortems", sub: "Every sev-1, published with root cause", href: "/contact?type=post-mortems" },
 ];
@@ -63,13 +63,13 @@ export default function SecurityPage() {
       <Navbar />
       <main id="main">
         <PageHeader
-          eyebrow="§ 04 — Security & Posture"
+          eyebrow="Security & Posture"
           title="Security you can underwrite."
           sub="A full catalogue of the controls, audits, and incident transparency that let institutional risk teams green-light us as an operator."
         />
 
         {/* Reuse the homepage Security component — 4 proof blocks + SlashingRail */}
-        <Security />
+        <Security showSlashingRail />
 
         {/* Posture detail grid */}
         <section className="relative py-20 md:py-24">
