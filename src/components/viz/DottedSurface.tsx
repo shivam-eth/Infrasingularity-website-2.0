@@ -104,13 +104,20 @@ export function DottedSurface() {
 
     let rafId = 0;
     let count = 0;
+    let isVisible = false;
+
+    const obs = new IntersectionObserver(
+      ([entry]) => { isVisible = entry.isIntersecting; },
+      { threshold: 0.01 }
+    );
+    obs.observe(container);
 
     if (reduced) {
-      // One static frame — no motion
       renderFrame(0);
     } else {
       const animate = () => {
         rafId = requestAnimationFrame(animate);
+        if (!isVisible) return;
         count += 0.055;
         renderFrame(count);
       };
@@ -119,6 +126,7 @@ export function DottedSurface() {
 
     // ── Cleanup ────────────────────────────────────────────────────────
     return () => {
+      obs.disconnect();
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
       geometry.dispose();

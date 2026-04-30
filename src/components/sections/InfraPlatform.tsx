@@ -3,9 +3,17 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
+import dynamic from "next/dynamic";
 import { Container } from "@/components/layout/Container";
-import { InfraVisual } from "@/components/viz/InfraVisual";
 import { useScrollReveal } from "@/components/motion/useScrollReveal";
+
+const InfraVisual = dynamic(
+  () => import("@/components/viz/InfraVisual").then((m) => ({ default: m.InfraVisual })),
+  {
+    ssr: false,
+    loading: () => <div className="absolute inset-0 animate-pulse bg-[var(--color-card)]" />,
+  }
+);
 
 type Variant = "validator" | "naas" | "rpc" | "cluster";
 

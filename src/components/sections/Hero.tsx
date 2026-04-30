@@ -1,14 +1,19 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GridBackground } from "@/components/viz/GridBackground";
 import { RegionMap } from "@/components/viz/RegionMap";
-import { DottedSurface } from "@/components/viz/DottedSurface";
 import { OpsDesk } from "@/components/viz/OpsDesk";
+
+const DottedSurface = dynamic(
+  () => import("@/components/viz/DottedSurface").then((m) => ({ default: m.DottedSurface })),
+  { ssr: false }
+);
 import { hero } from "@/content/copy";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 
@@ -100,10 +105,9 @@ export function Hero() {
         <RegionMap />
       </div>
 
-      {/* Dotted surface — interactive canvas dot grid.
-          z-[0] so it sits above the -z-10 grid/map layers but
-          well below the z-[1] readability scrim and z-10 content. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-[0]">
+      {/* Dotted surface — Three.js wave. Hidden on mobile to avoid loading
+          the ~100 kB Three bundle on small screens. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[0] hidden md:block">
         <DottedSurface />
       </div>
 

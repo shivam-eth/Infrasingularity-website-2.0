@@ -3,9 +3,19 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
+import dynamic from "next/dynamic";
 import { Container } from "@/components/layout/Container";
-import { AgenticSwimLane } from "@/components/viz/AgenticSwimLane";
 import { useScrollReveal } from "@/components/motion/useScrollReveal";
+
+const AgenticSwimLane = dynamic(
+  () => import("@/components/viz/AgenticSwimLane").then((m) => ({ default: m.AgenticSwimLane })),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[500px] animate-pulse rounded-[var(--radius-card)] bg-[var(--color-card)]/60" />
+    ),
+  }
+);
 
 const PRODUCTS = [
   {
